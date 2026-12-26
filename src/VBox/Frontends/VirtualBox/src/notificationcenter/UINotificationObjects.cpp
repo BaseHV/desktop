@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2021-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 Novavirt Inc. and/or its affiliates.
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -3062,6 +3063,7 @@ CProgress UINotificationProgressNewVersionChecker::createProgress(COMResult &com
 
     return comProgress;
 #else
+    Q_UNUSED(comResult);
     return CProgress();
 #endif /* VBOX_WITH_UPDATE_AGENT */
 }

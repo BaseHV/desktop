@@ -33,7 +33,7 @@ test -f "$headers/QtCore/QtGlobal"
 # Fork commits lack the SVN sync trailer parsed by Config.kmk.
 opts=(PATH_SDK_QT6_INC="$headers" VBOX_SVN_REV="${GITHUB_RUN_NUMBER:-0}" KBUILD_TYPE=release VBOX_WITH_TESTCASES=1 VBOX_WITHOUT_LINUX_TEST_BUILDS=1
       VBOX_WITHOUT_ADDITIONS=1 VBOX_WITH_ADDITIONS_PACKING= VBOX_WITHOUT_ADDITIONS_ISO=1)
-kmk -j4 "${opts[@]}" all
+kmk -k -j4 "${opts[@]}" all
 bin="$PWD/out/linux.amd64/release/bin"
 test -x "$bin/VirtualBox"
 test -x "$bin/VBoxManage"
