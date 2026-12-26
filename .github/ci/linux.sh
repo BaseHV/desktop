@@ -4,7 +4,7 @@
 
 # Run inside the disposable Debian 13 CI container from the repository root.
 set -eo pipefail
-export DEBIAN_FRONTEND=noninteractive
+export DEBIAN_FRONTEND=noninteractive USER="$(id -un)"
 apt-get install -y --no-install-recommends \
   build-essential g++-multilib binutils bison flex nasm yasm acpica-tools \
   pkg-config xsltproc python3-dev python3-packaging python3-setuptools \
@@ -12,7 +12,7 @@ apt-get install -y --no-install-recommends \
   libasound2-dev libcap-dev libcurl4-openssl-dev libdevmapper-dev libgl-dev \
   libglu1-mesa-dev libjpeg-dev liblzf-dev liblzma-dev libogg-dev libpam0g-dev \
   libpng-dev libpulse-dev libslirp-dev libssh-dev libssl-dev libtpms-dev \
-  libvncserver-dev libvorbis-dev libvpx-dev libvulkan-dev libxml2-dev libxml2-utils \
+  libvncserver-dev libvorbis-dev libvpx-dev libvulkan-dev libxml2-dev libxml2-utils docbook-xml \
   libxslt1-dev libx11-dev libxcursor-dev libxext-dev libxinerama-dev \
   libxmu-dev libxrandr-dev libxt-dev uuid-dev zlib1g-dev glslang-tools \
   qt6-base-dev qt6-base-private-dev qt6-tools-dev-tools qt6-tools-dev \
@@ -26,7 +26,8 @@ python3 configure.py --ose --with-kbuild-path="$PWD/kBuild/kBuild" \
   --disable-sdl --disable-python --disable-pylint --disable-dtrace
 source ./env.sh
 set -u
-opts=(KBUILD_TYPE=release VBOX_WITH_TESTCASES=1 VBOX_WITHOUT_LINUX_TEST_BUILDS=1
+# Fork commits lack the SVN sync trailer parsed by Config.kmk.
+opts=(VBOX_SVN_REV="${GITHUB_RUN_NUMBER:-0}" KBUILD_TYPE=release VBOX_WITH_TESTCASES=1 VBOX_WITHOUT_LINUX_TEST_BUILDS=1
       VBOX_WITHOUT_ADDITIONS=1 VBOX_WITH_ADDITIONS_PACKING= VBOX_WITHOUT_ADDITIONS_ISO=1)
 kmk -j3 "${opts[@]}" all
 bin="$PWD/out/linux.amd64/release/bin"

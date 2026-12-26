@@ -35,3 +35,5 @@ Use `sha256sum --check SHA256SUMS` with both assets before installing.
 
 Keep repository workflow permissions read-only by default. Do not provide
 signing keys or production credentials to pull request builds.
+
+The numeric revision field uses the workflow run number because fork commits lack upstream SVN trailers. Local builds default to revision zero.
