@@ -22,35 +22,26 @@ Send changes for BaseHV Desktop to [BaseHV/desktop](https://github.com/BaseHV/de
 The existing [contribution guide](./CONTRIBUTING.md) and [security guide](./SECURITY.md)
 describe upstream procedures. Please keep security reports out of public issues.
 
-## License
+## Releases
 
-The correct copyright notice format for both documentation and software is
+Use [GitHub Releases](https://github.com/BaseHV/desktop/releases) to check for
+BaseHV Desktop builds. The desktop menu opens this page in your browser.
+Automatic host update checks are disabled. The upstream installer identifiers,
+driver names and VM file associations are still shared with VirtualBox.
+Avoid installing both products on the same host.
 
-    Copyright (C) [year-]year Oracle and/or its affiliates.
+## License and copyright
 
-    This file is part of VirtualBox base platform packages, as
-    available from https://www.virtualbox.org.
+BaseHV Desktop retains the upstream [GPLv3 license and clarifications](./COPYING).
+Individual components may have their own terms. Keep existing copyright
+notices, license text and SPDX identifiers intact.
 
-    This program is free software; you can redistribute it and/or
-    modify it under the terms of the GNU General Public License
-    as published by the Free Software Foundation, in version 3 of the
-    License.
+Use this notice for original Novavirt work, replacing the year placeholder
+with the first year of publication or the range through the latest revision.
 
-    This program is distributed in the hope that it will be useful, but
-    WITHOUT ANY WARRANTY; without even the implied warranty of
-    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
-    General Public License for more details.
+    Copyright (C) [year-]year Novavirt Inc. and/or its affiliates.
 
-    You should have received a copy of the GNU General Public License
-    along with this program; if not, see <https://www.gnu.org/licenses>.
+For example, a modified upstream file may contain both notices.
 
-You must include the year the content was first released (on any platform) and
-the most recent year in which it was revised:
-
-    Copyright (C) 2025 Oracle and/or its affiliates.
-
-Released under the GNU General Public License v3.0 as shown at
-[COPYING](./COPYING) which contains clarifications regarding allowed licenses
-for other code using parts of the project which are covered by multiple
-licenses.
-
+    Copyright (C) 2006-2026 Oracle and/or its affiliates.
+    Copyright (C) 2026 Novavirt Inc. and/or its affiliates.

@@ -376,7 +376,7 @@
         <file alias="subnet_16px.png">images/subnet_16px.png</file>
         <file alias="system_type_16px.png">images/system_type_16px.png</file>
         <file alias="system_version_16px.png">images/system_version_16px.png</file>
-        <file alias="tools_banner_global_200px.png">images/tools_banner_global_200px.png</file>
+        <file alias="tools_banner_global_200px.png">../../Artwork/BaseHV/home1.png</file>
         <file alias="tools_global_32px.png">images/tools_global_32px.png</file>
         <file alias="tools_menu_24px.png">images/tools_menu_24px.png</file>
         <file alias="usb_16px.png">images/usb_16px.png</file>
@@ -491,21 +491,21 @@
         <file alias="web_camera_disabled_16px.png">images/web_camera_disabled_16px.png</file>
         <file alias="web_camera_unavailable_16px.png">images/web_camera_unavailable_16px.png</file>
         <file alias="web_camera_unavailable_disabled_16px.png">images/web_camera_unavailable_disabled_16px.png</file>
-        <file alias="welcome_200px.png">images/welcome_200px.png</file>
+        <file alias="welcome_200px.png">../../Artwork/BaseHV/home1.png</file>
         <file alias="welcome_screen_24px.png">images/welcome_screen_24px.png</file>
-        <file alias="wizard_clone_bg.png">images/wizard_clone_bg.png</file>
-        <file alias="wizard_clone.png">images/wizard_clone.png</file>
-        <file alias="wizard_first_run_bg.png">images/wizard_first_run_bg.png</file>
-        <file alias="wizard_first_run.png">images/wizard_first_run.png</file>
-        <file alias="wizard_new_cloud_vm_bg.png">images/wizard_new_cloud_vm_bg.png</file>
-        <file alias="wizard_new_cloud_vm.png">images/wizard_new_cloud_vm.png</file>
-        <file alias="wizard_new_harddisk_bg.png">images/wizard_new_harddisk_bg.png</file>
-        <file alias="wizard_new_harddisk.png">images/wizard_new_harddisk.png</file>
-        <file alias="wizard_new_welcome_bg.png">images/wizard_new_welcome_bg.png</file>
-        <file alias="wizard_new_welcome.png">images/wizard_new_welcome.png</file>
-        <file alias="wizard_ovf_export_bg.png">images/wizard_ovf_export_bg.png</file>
-        <file alias="wizard_ovf_export.png">images/wizard_ovf_export.png</file>
-        <file alias="wizard_ovf_import_bg.png">images/wizard_ovf_import_bg.png</file>
-        <file alias="wizard_ovf_import.png">images/wizard_ovf_import.png</file>
+        <file alias="wizard_clone_bg.png">../../Artwork/BaseHV/wizard-bg.png</file>
+        <file alias="wizard_clone.png">../../Artwork/BaseHV/wizard1.png</file>
+        <file alias="wizard_first_run_bg.png">../../Artwork/BaseHV/wizard-bg.png</file>
+        <file alias="wizard_first_run.png">../../Artwork/BaseHV/wizard1.png</file>
+        <file alias="wizard_new_cloud_vm_bg.png">../../Artwork/BaseHV/wizard-bg.png</file>
+        <file alias="wizard_new_cloud_vm.png">../../Artwork/BaseHV/wizard1.png</file>
+        <file alias="wizard_new_harddisk_bg.png">../../Artwork/BaseHV/wizard-bg.png</file>
+        <file alias="wizard_new_harddisk.png">../../Artwork/BaseHV/wizard1.png</file>
+        <file alias="wizard_new_welcome_bg.png">../../Artwork/BaseHV/wizard-bg.png</file>
+        <file alias="wizard_new_welcome.png">../../Artwork/BaseHV/wizard1.png</file>
+        <file alias="wizard_ovf_export_bg.png">../../Artwork/BaseHV/wizard-bg.png</file>
+        <file alias="wizard_ovf_export.png">../../Artwork/BaseHV/wizard1.png</file>
+        <file alias="wizard_ovf_import_bg.png">../../Artwork/BaseHV/wizard-bg.png</file>
+        <file alias="wizard_ovf_import.png">../../Artwork/BaseHV/wizard1.png</file>
     </qresource>
 </RCC>

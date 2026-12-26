@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2010-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 Novavirt Inc. and/or its affiliates.
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -456,7 +457,7 @@ protected:
     virtual void retranslateUi() RT_OVERRIDE
     {
 #ifdef VBOX_WS_MAC
-        setName(QApplication::translate("UIActionPool", "&VirtualBox"));
+        setName(QApplication::translate("UIActionPool", "&BaseHV Desktop"));
 #else
         setName(QApplication::translate("UIActionPool", "&File"));
 #endif
@@ -793,8 +794,8 @@ protected:
     /** Handles translation event. */
     virtual void retranslateUi() RT_OVERRIDE
     {
-        setName(QApplication::translate("UIActionPool", "&VirtualBox Web Site..."));
-        setStatusTip(QApplication::translate("UIActionPool", "Open the browser and go to the VirtualBox product web site"));
+        setName(QApplication::translate("UIActionPool", "&BaseHV Web Site..."));
+        setStatusTip(QApplication::translate("UIActionPool", "Open the browser and go to the BaseHV website"));
     }
 };
 
@@ -840,8 +841,8 @@ protected:
     /** Handles translation event. */
     virtual void retranslateUi() RT_OVERRIDE
     {
-        setName(QApplication::translate("UIActionPool", "&VirtualBox Bug Tracker..."));
-        setStatusTip(QApplication::translate("UIActionPool", "Open the browser and go to the VirtualBox product bug tracker"));
+        setName(QApplication::translate("UIActionPool", "BaseHV Desktop &Repository..."));
+        setStatusTip(QApplication::translate("UIActionPool", "Open the browser and go to the BaseHV Desktop repository"));
     }
 };
 
@@ -887,7 +888,7 @@ protected:
     /** Handles translation event. */
     virtual void retranslateUi() RT_OVERRIDE
     {
-        setName(QApplication::translate("UIActionPool", "&VirtualBox Forums..."));
+        setName(QApplication::translate("UIActionPool", "Upstream &VirtualBox Forums..."));
         setStatusTip(QApplication::translate("UIActionPool", "Open the browser and go to the VirtualBox product forums"));
     }
 };
@@ -934,8 +935,8 @@ protected:
     /** Handles translation event. */
     virtual void retranslateUi() RT_OVERRIDE
     {
-        setName(QApplication::translate("UIActionPool", "&Oracle Web Site..."));
-        setStatusTip(QApplication::translate("UIActionPool", "Open the browser and go to the Oracle web site"));
+        setName(QApplication::translate("UIActionPool", "&Novavirt Web Site..."));
+        setStatusTip(QApplication::translate("UIActionPool", "Open the browser and go to the Novavirt website"));
     }
 };
 
@@ -1031,8 +1032,8 @@ protected:
     /** Handles translation event. */
     virtual void retranslateUi() RT_OVERRIDE
     {
-        setName(QApplication::translate("UIActionPool", "C&heck for Updates..."));
-        setStatusTip(QApplication::translate("UIActionPool", "Check for a new VirtualBox version"));
+        setName(QApplication::translate("UIActionPool", "View &Releases..."));
+        setStatusTip(QApplication::translate("UIActionPool", "View BaseHV Desktop releases on GitHub"));
     }
 };
 #endif /* VBOX_GUI_WITH_NETWORK_MANAGER */
@@ -1092,7 +1093,7 @@ protected:
     /** Handles translation event. */
     virtual void retranslateUi() RT_OVERRIDE
     {
-        setName(QApplication::translate("UIActionPool", "&About VirtualBox..."));
+        setName(QApplication::translate("UIActionPool", "&About BaseHV Desktop..."));
         setStatusTip(QApplication::translate("UIActionPool", "Display a window with product information"));
     }
 };

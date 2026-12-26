@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480">
+  <!-- Copyright (C) 2026 Novavirt Inc. and/or its affiliates. -->
   <rect width="640" height="480" fill="#0d1117"/>
   <g transform="translate(256 72) scale(4)">
     <g fill="none" stroke="#31ce97" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">

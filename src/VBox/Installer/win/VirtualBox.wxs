@@ -3,6 +3,7 @@
 -->
 <!--
     Copyright (C) 2014-2026 Oracle and/or its affiliates.
+    Copyright (C) 2026 Novavirt Inc. and/or its affiliates.
 
     This file is part of VirtualBox base platform packages, as
     available from https://www.virtualbox.org.
@@ -62,8 +63,8 @@
     <!-- @todo indentation is wrong here and it goes on to about line 525. -->
     <!-- Global properties -->
     <Property Id="ARPPRODUCTICON" Value="IconVirtualBox" />
-    <Property Id="ARPURLINFOABOUT" Value="http://www.virtualbox.org" />
-    <Property Id="ARPURLUPDATEINFO" Value="http://www.virtualbox.org" />
+    <Property Id="ARPURLINFOABOUT" Value="https://basehv.com" />
+    <Property Id="ARPURLUPDATEINFO" Value="https://github.com/BaseHV/desktop/releases" />
 
     <Property Id="NETWORKTYPE" Value="NDIS6" Secure="yes" />
 

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="493" height="313" viewBox="0 0 493 313">
+<!-- Copyright (C) 2026 Novavirt Inc. and/or its affiliates. -->
+<rect width="493" height="313" fill="white"/><rect width="164" height="313" fill="#0d1117"/><g transform="translate(30 77) scale(3.25)"><g fill="none" stroke="#31ce97" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M16 3L28 9.5L16 16L4 9.5L16 3Z" fill="#31ce97" fill-opacity=".25"/>
+    <path d="M4 15.5L16 22L28 15.5"/>
+    <path d="M4 21.5L16 28L28 21.5" stroke-opacity=".6"/>
+  </g></g><text x="15" y="207" font-family="Inter,sans-serif" font-weight="600" font-size="17" fill="white">BaseHV Desktop</text></svg>

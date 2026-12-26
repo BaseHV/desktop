@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2006-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 Novavirt Inc. and/or its affiliates.
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -39,9 +40,7 @@
 #include "UIUpdateDefs.h"
 #include "UIUpdateManager.h"
 #include "UIVersion.h"
-#ifdef VBOX_WITH_UPDATE_REQUEST
-# include "UICommon.h"
-#endif
+#include "UICommon.h"
 
 /* COM includes: */
 #include "CExtPack.h"
@@ -303,8 +302,7 @@ void UIUpdateManager::shutdown()
 
 void UIUpdateManager::sltForceCheck()
 {
-    /* Force call for new version check: */
-    sltCheckIfUpdateIsNecessary(true /* force call */);
+    uiCommon().openURL("https://github.com/BaseHV/desktop/releases");
 }
 
 void UIUpdateManager::sltCheckIfUpdateIsNecessary(bool fForcedCall /* = false */)

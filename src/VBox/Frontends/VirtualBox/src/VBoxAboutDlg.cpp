@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2006-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 Novavirt Inc. and/or its affiliates.
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -115,7 +116,7 @@ void VBoxAboutDlg::sltRetranslateUI()
 #endif
 #ifdef VBOX_OSE
         m_strAboutText = strAboutText + " " + strVersionText.arg(m_strVersion) + "\n"
-                       + QString("VirtualBox %1 2004-" VBOX_C_YEAR " " VBOX_VENDOR).arg(QChar(0xa9));
+                       + QString("VirtualBox %1 2004-" VBOX_C_YEAR " Oracle and/or its affiliates.").arg(QChar(0xa9));
 #else
         m_strAboutText = strAboutText + "\n" + strVersionText.arg(m_strVersion);
 #endif
@@ -125,7 +126,7 @@ void VBoxAboutDlg::sltRetranslateUI()
         else
             m_strAboutText = m_strAboutText + QString(" (Qt%1 on %2)").arg(qVersion()).arg(strPlatformName);
         m_strAboutText = m_strAboutText + "\n" + QString("Copyright %1 %2 %3.")
-                                                         .arg(QChar(0xa9)).arg(VBOX_C_YEAR).arg(VBOX_VENDOR);
+                                                         .arg(QChar(0xa9)).arg(VBOX_C_YEAR).arg("Novavirt Inc. and/or its affiliates");
         m_pLabel->setText(m_strAboutText);
     }
 }
