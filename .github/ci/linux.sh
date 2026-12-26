@@ -15,7 +15,7 @@ apt-get install -y --no-install-recommends \
   libvncserver-dev libvorbis-dev libvpx-dev libvulkan-dev libxml2-dev libxml2-utils docbook-xml \
   libxslt1-dev libx11-dev libxcursor-dev libxext-dev libxinerama-dev \
   libxmu-dev libxrandr-dev libxt-dev uuid-dev zlib1g-dev glslang-tools \
-  qt6-base-dev qt6-base-private-dev qt6-tools-dev-tools qt6-tools-dev \
+  qmake6 qt6-base-dev qt6-base-private-dev qt6-tools-dev-tools qt6-tools-dev \
   qt6-l10n-tools qt6-scxml-dev qt6-svg-dev \
   makeself bzip2 gzip xz-utils file patch rsync default-jdk-headless
 
@@ -26,10 +26,14 @@ python3 configure.py --ose --with-kbuild-path="$PWD/kBuild/kBuild" \
   --disable-sdl --disable-python --disable-pylint --disable-dtrace
 source ./env.sh
 set -u
+# Qt6Core.pc lists QtCore first, while kBuild appends the module name.
+headers=$(qmake6 -query QT_INSTALL_HEADERS)
+test -f "$headers/QtWidgets/QApplication"
+test -f "$headers/QtCore/QtGlobal"
 # Fork commits lack the SVN sync trailer parsed by Config.kmk.
-opts=(VBOX_SVN_REV="${GITHUB_RUN_NUMBER:-0}" KBUILD_TYPE=release VBOX_WITH_TESTCASES=1 VBOX_WITHOUT_LINUX_TEST_BUILDS=1
+opts=(PATH_SDK_QT6_INC="$headers" VBOX_SVN_REV="${GITHUB_RUN_NUMBER:-0}" KBUILD_TYPE=release VBOX_WITH_TESTCASES=1 VBOX_WITHOUT_LINUX_TEST_BUILDS=1
       VBOX_WITHOUT_ADDITIONS=1 VBOX_WITH_ADDITIONS_PACKING= VBOX_WITHOUT_ADDITIONS_ISO=1)
-kmk -j3 "${opts[@]}" all
+kmk -j4 "${opts[@]}" all
 bin="$PWD/out/linux.amd64/release/bin"
 test -x "$bin/VirtualBox"
 test -x "$bin/VBoxManage"
