@@ -18,7 +18,7 @@ foreach ($dir in 'Include', 'Lib', 'bin') {
     Copy-Item "$env:WindowsSdkDir\$dir\$ver\*" "$kit\$dir\$ver" -Recurse -Force
 }
 # Expose one MSVC installation under a short path for kBuild.
-$vc = "$tools\14.39"
+$vc = "$tools\$env:VCToolsVersion"
 New-Item -ItemType Directory -Path "$vc\VC\Tools\MSVC" -Force | Out-Null
 New-Item -ItemType Junction -Path "$vc\VC\Tools\MSVC\$env:VCToolsVersion" -Target $env:VCToolsInstallDir | Out-Null
 choco install nasm -y --no-progress

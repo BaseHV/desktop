@@ -38,6 +38,7 @@ exit 1
 
 __copyright__ = \
 """
+Copyright (C) 2026 Novavirt Inc. and/or its affiliates.
 Copyright (C) 2025-2026 Oracle and/or its affiliates.
 
 This file is part of VirtualBox base platform packages, as
@@ -2394,7 +2395,7 @@ class ToolCheck(CheckBase):
                 "14.0x": ( "VCC140", "Visual Studio 2015"),
                 "14.1x": ( "VCC141", "Visual Studio 2017"),
                 "14.2x": ( "VCC142", "Visual Studio 2019"),
-                "14.3x": ( "VCC143", "Visual Studio 2022")
+                "14.3x-14.4x": ( "VCC143", "Visual Studio 2022")
             };
 
             sVCPPVer    = '.'.join(sVCPPVer.split('.')[:2]); # Strip build #.
