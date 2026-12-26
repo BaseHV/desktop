@@ -1032,8 +1032,8 @@ protected:
     /** Handles translation event. */
     virtual void retranslateUi() RT_OVERRIDE
     {
-        setName(QApplication::translate("UIActionPool", "View &Releases..."));
-        setStatusTip(QApplication::translate("UIActionPool", "View BaseHV Desktop releases on GitHub"));
+        setName(QApplication::translate("UIActionPool", "C&heck for Updates..."));
+        setStatusTip(QApplication::translate("UIActionPool", "Check GitHub for a newer stable release of BaseHV Desktop"));
     }
 };
 #endif /* VBOX_GUI_WITH_NETWORK_MANAGER */

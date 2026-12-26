@@ -24,9 +24,13 @@ describe upstream procedures. Please keep security reports out of public issues.
 
 ## Releases
 
-Use [GitHub Releases](https://github.com/BaseHV/desktop/releases) to check for
-BaseHV Desktop builds. The desktop menu opens this page in your browser.
-Automatic host update checks are disabled. The upstream installer identifiers,
+Choose **Check for Updates** to query the latest stable release of
+[BaseHV Desktop on GitHub](https://github.com/BaseHV/desktop/releases).
+This sends a request to api.github.com only when you ask. Release builds
+compare their BaseHV tag with the stable version. Development snapshots
+show the latest stable version without claiming that an upgrade is needed.
+Select **View Releases** to open GitHub in your browser. The checker does
+not download or install updates. The upstream installer identifiers,
 driver names and VM file associations are still shared with VirtualBox.
 Avoid installing both products on the same host.
 

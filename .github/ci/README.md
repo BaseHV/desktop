@@ -23,8 +23,9 @@ it alongside VirtualBox. Restrict creation and modification of
 
 Push a new tag on a commit in main's history. Use `basehv-v1.2.3-rc.1`
 for a prerelease or `basehv-v1.2.3` for a stable release. These are examples,
-not reserved versions. The tag labels the GitHub release. Embedded version
-numbers come from the build configuration and should be checked before tagging.
+not reserved versions. The workflow embeds the tag in the Qt update checker. The upstream build
+version is separate. To reproduce a tagged build manually, pass the same
+`BASEHV_RELEASE_TAG=basehv-v1.2.3` value to both kmk invocations.
 
 Only a matching tag push in BaseHV/desktop can publish. The write-enabled
 job downloads the same run's artifacts without checking out source, verifies

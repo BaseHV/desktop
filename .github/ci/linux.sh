@@ -20,6 +20,11 @@ apt-get install -y --no-install-recommends \
   makeself bzip2 gzip xz-utils file patch rsync default-jdk-headless
 
 export PATH="/usr/lib/qt6/bin:/usr/lib/qt6/libexec:$PATH"
+# Exercise the same release parser as the Qt front end before the full build.
+g++ -std=c++17 -fPIC -Wall -Wextra -Werror .github/ci/test-releases.cpp \
+    -Isrc/VBox/Frontends/VirtualBox/src/networking $(pkg-config --cflags --libs Qt6Core) \
+    -o /tmp/test-releases
+/tmp/test-releases
 test -x kBuild/kBuild/bin/linux.amd64/kmk
 python3 configure.py --ose --with-kbuild-path="$PWD/kBuild/kBuild" \
   --with-hardening --disable-docs --disable-additions --disable-validationkit \
@@ -33,10 +38,17 @@ test -f "$headers/QtCore/QtGlobal"
 # Fork commits lack the SVN sync trailer parsed by Config.kmk.
 opts=(PATH_SDK_QT6_INC="$headers" VBOX_SVN_REV="${GITHUB_RUN_NUMBER:-0}" KBUILD_TYPE=release VBOX_WITH_TESTCASES=1 VBOX_WITHOUT_LINUX_TEST_BUILDS=1
       VBOX_WITHOUT_ADDITIONS=1 VBOX_WITH_ADDITIONS_PACKING= VBOX_WITHOUT_ADDITIONS_ISO=1)
+if [[ "${GITHUB_REF_TYPE:-}" == tag ]]; then
+    [[ "$GITHUB_REF_NAME" =~ ^basehv-v[0-9]{1,9}\.[0-9]{1,9}\.[0-9]{1,9}(-rc\.[0-9]{1,9})?$ ]]
+    opts+=(BASEHV_RELEASE_TAG="$GITHUB_REF_NAME")
+fi
 kmk -k -j4 "${opts[@]}" all
 bin="$PWD/out/linux.amd64/release/bin"
 test -x "$bin/VirtualBox"
 test -x "$bin/VBoxManage"
+if [[ "${GITHUB_REF_TYPE:-}" == tag ]]; then
+    grep -aFq -- "$GITHUB_REF_NAME" "$bin/UICommon.so"
+fi
 for testname in tstRTBase64 tstRTStrFormat tstRTTimeSpec tstRTUuid; do
     echo "Running $testname"
     LD_LIBRARY_PATH="$bin" timeout 120 "$bin/testcase/$testname"
