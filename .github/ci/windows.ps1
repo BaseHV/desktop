@@ -28,7 +28,7 @@ python configure.py --ose --with-kbuild-path="$PWD\kBuild\kBuild" --with-win-vis
     --with-qt-path="$env:QT_ROOT_DIR" --disable-additions --disable-docs --disable-dtrace `
     --disable-validationkit --disable-sdl --disable-python --disable-pylint
 $qt = $env:QT_ROOT_DIR.Replace('\','/')
-$opts = "KBUILD_TYPE=release VBOX_SVN_REV=$env:GITHUB_RUN_NUMBER VBOX_WITH_INSTALLER= VBOX_WITHOUT_ADDITIONS=1 VBOX_WITHOUT_ADDITIONS_ISO=1 VBOX_WITH_ORACLE_QT= VBOX_WITH_QTGUI=1 PATH_SDK_QT6=$qt PATH_TOOL_QT6=$qt VBOX_PATH_QT=$qt SDK_WINSDK10_VERSION=$ver SDK_WINSDK10_MAX_VERSION=$ver"
+$opts = "KBUILD_TYPE=release VBOX_SVN_REV=$env:GITHUB_RUN_NUMBER VBOX_WITH_INSTALLER= VBOX_WITHOUT_ADDITIONS=1 VBOX_WITH_ADDITIONS_PACKING= VBOX_WITHOUT_ADDITIONS_ISO=1 VBOX_WITH_ORACLE_QT= VBOX_WITH_QTGUI=1 PATH_SDK_QT6=$qt PATH_TOOL_QT6=$qt VBOX_PATH_QT=$qt SDK_WINSDK10_VERSION=$ver SDK_WINSDK10_MAX_VERSION=$ver"
 cmd.exe /d /c "call env.bat && kmk -j4 $opts all"
 $bin = 'out\win.amd64\release\bin'
 foreach ($file in 'VirtualBox.exe', 'VBoxManage.exe') {

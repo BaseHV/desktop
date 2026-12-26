@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2006-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 Novavirt Inc. and/or its affiliates.
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -209,7 +210,7 @@ void UIRecordingSettingsEditor::handleFilterChange()
 void UIRecordingSettingsEditor::sltRetranslateUI()
 {
     m_pCheckboxFeature->setText(tr("&Enable Recording"));
-    m_pCheckboxFeature->setToolTip(tr("VirtualBox will record the virtual machine session as a video file"));
+    m_pCheckboxFeature->setToolTip(tr("BaseHV Desktop will record the virtual machine session as a video file"));
 
     updateMinimumLayoutHint();
 }

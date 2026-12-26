@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2012-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 Novavirt Inc. and/or its affiliates.
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -263,7 +264,7 @@ void UIToolsView::focusOutEvent(QFocusEvent *pEvent)
 
 void UIToolsView::sltRetranslateUI()
 {
-    setWhatsThis(tr("Contains a list of VirtualBox tools."));
+    setWhatsThis(tr("Contains a list of BaseHV Desktop tools."));
 }
 
 void UIToolsView::sltMinimumWidthHintChanged(int iHint)

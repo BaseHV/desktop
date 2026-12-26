@@ -3,8 +3,7 @@
 The Desktop workflow checks pushes, pull requests and manual runs. Linux
 x86-64 is the first native target. It uses Debian 13 for Qt 6.8, initializes
 the pinned kBuild submodule, builds the hardened host GUI, runs four IPRT
-tests and verifies the self-extracting installer. Windows and macOS inputs
-receive static checks only. VM boot, kernel module loading, signing, Guest
+tests and verifies the self-extracting installer. VM boot, kernel module loading, signing, Guest
 Additions, bundled manuals and the Validation Kit are outside this job.
 
 Use a disposable Debian 13 container with Git, CA certificates and an
@@ -12,6 +11,27 @@ initialized checkout to reproduce the build. The script installs packages
 as root. Run `bash .github/ci/linux.sh` from the repository root.
 For local checks use `python3 -I configure.py selftest` and
 `python3 -I .github/ci/check.py`.
+
+## Experimental Windows and macOS builds
+
+Open [Native desktop builds](https://github.com/BaseHV/desktop/actions/workflows/native.yml)
+and select the run for your commit. Branch pushes with code changes and pull
+requests start independent Windows x64 and Apple silicon jobs. Each compiles
+the GitHub release checker tests with Qt 6.8.3 and runs them with CTest
+before building the desktop with kBuild. One platform can finish even if
+the other fails.
+
+A successful host job uploads a seven-day artifact named `windows-amd64` or
+`macos-arm64`. Extract the outer Actions download first. Verify the inner ZIP
+against `SHA256SUMS` with `Get-FileHash` on Windows or `shasum -a 256 -c SHA256SUMS`
+on macOS. If a build fails, look for the first error in the failed step
+and a five-day diagnostics artifact when logs are available.
+
+These are unsigned development outputs for inspection. The Windows archive
+contains build binaries and the macOS archive preserves the app bundle.
+The jobs do not produce an MSI or DMG, install drivers, bundle Guest Additions,
+test VM startup or publish releases. A passing release checker alone does
+not establish a working host build.
 
 ## Publishing
 

@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2006-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 Novavirt Inc. and/or its affiliates.
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -165,7 +166,7 @@ void VBoxLicenseViewer::showEvent(QShowEvent *pEvent)
 void VBoxLicenseViewer::sltRetranslateUI()
 {
     /* Translate dialog title: */
-    setWindowTitle(tr("VirtualBox License"));
+    setWindowTitle(tr("BaseHV Desktop License"));
 
     /* Translate buttons: */
     m_pButtonAgree->setText(tr("I &Agree"));

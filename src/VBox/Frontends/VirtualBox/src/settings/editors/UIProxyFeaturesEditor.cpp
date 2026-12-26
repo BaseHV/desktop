@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2006-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 Novavirt Inc. and/or its affiliates.
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -115,19 +116,19 @@ void UIProxyFeaturesEditor::sltRetranslateUI()
     if (m_pRadioButtonProxyAuto)
     {
         m_pRadioButtonProxyAuto->setText(tr("&Auto-detect Host Proxy Settings"));
-        m_pRadioButtonProxyAuto->setToolTip(tr("VirtualBox will try to auto-detect host proxy settings for tasks "
+        m_pRadioButtonProxyAuto->setToolTip(tr("BaseHV Desktop will try to auto-detect host proxy settings for tasks "
                                                "like downloading Guest Additions from the network or checking for updates"));
     }
     if (m_pRadioButtonProxyDisabled)
     {
         m_pRadioButtonProxyDisabled->setText(tr("&Direct Connection to the Internet"));
-        m_pRadioButtonProxyDisabled->setToolTip(tr("VirtualBox will use direct Internet connection for tasks like "
+        m_pRadioButtonProxyDisabled->setToolTip(tr("BaseHV Desktop will use direct Internet connection for tasks like "
                                                    "downloading Guest Additions from the network or checking for updates"));
     }
     if (m_pRadioButtonProxyEnabled)
     {
         m_pRadioButtonProxyEnabled->setText(tr("&Manual Proxy Configuration"));
-        m_pRadioButtonProxyEnabled->setToolTip(tr("VirtualBox will use the proxy settings supplied for tasks like "
+        m_pRadioButtonProxyEnabled->setToolTip(tr("BaseHV Desktop will use the proxy settings supplied for tasks like "
                                                   "downloading Guest Additions from the network or checking for updates"));
     }
 

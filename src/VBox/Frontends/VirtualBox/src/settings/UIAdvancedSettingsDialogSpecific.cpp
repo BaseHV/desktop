@@ -181,7 +181,7 @@ void UIAdvancedSettingsDialogGlobal::save()
 
 QString UIAdvancedSettingsDialogGlobal::title() const
 {
-    return tr("VirtualBox - Preferences", "global preferences dialog name");
+    return tr("BaseHV Desktop - Preferences", "global preferences dialog name");
 }
 
 void UIAdvancedSettingsDialogGlobal::prepare()

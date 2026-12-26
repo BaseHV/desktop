@@ -1643,7 +1643,7 @@ int main(int argc, char **argv)
 #endif
                          "\n"
                          "Examples:\n"
-                         "  %s --msiparams \"INSTALLDIR=\"\"C:\\Program Files\\VirtualBox\"\"\"\n"
+                         "  %s --msiparams \"INSTALLDIR=\"\"C:\\Program Files\\BaseHV Desktop\"\"\"\n"
                          "  %s --extract -path C:\\VBox",
                          VBOX_STUB_TITLE, VBOX_VERSION_MAJOR, VBOX_VERSION_MINOR, VBOX_VERSION_BUILD, VBOX_SVN_REV,
                          argv[0], argv[0]);

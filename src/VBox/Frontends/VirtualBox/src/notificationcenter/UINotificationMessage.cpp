@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2021-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 Novavirt Inc. and/or its affiliates.
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -90,7 +91,7 @@ void UINotificationMessage::cannotFindLanguage(const QString &strLangId, const Q
         QApplication::translate("UIMessageCenter", "<p>Could not find a language file for the language <b>%1</b> in the "
                                                    "directory <b><nobr>%2</nobr></b>.</p><p>The language will be temporarily "
                                                    "reset to the system default language. Please go to the <b>Preferences</b> "
-                                                   "window which you can open from the <b>File</b> menu of the VirtualBox "
+                                                   "window which you can open from the <b>File</b> menu of the BaseHV Desktop "
                                                    "Manager window, and select one of the existing languages on the "
                                                    "<b>Language</b> page.</p>").arg(strLangId).arg(strNlsPath),
         QString() /* internal name */,
@@ -106,7 +107,7 @@ void UINotificationMessage::cannotLoadLanguage(const QString &strLangFile)
         QApplication::translate("UIMessageCenter", "<p>Could not load the language file <b><nobr>%1</nobr></b>. <p>The language "
                                                    "will be temporarily reset to English (built-in). Please go to the "
                                                    "<b>Preferences</b> window which you can open from the <b>File</b> menu of "
-                                                   "the VirtualBox Manager window, and select one of the existing languages on "
+                                                   "the BaseHV Desktop Manager window, and select one of the existing languages on "
                                                    "the <b>Language</b> page.</p>").arg(strLangFile),
         QString() /* internal name */,
         QString() /* help keyword */,
@@ -118,7 +119,7 @@ void UINotificationMessage::cannotInitUserHome(const QString &strUserHome)
 {
     createBlockingMessage(
         QApplication::translate("UIMessageCenter", "Can't init user home ..."),
-        QApplication::translate("UIMessageCenter", "<p>Failed to initialize COM because the VirtualBox global configuration "
+        QApplication::translate("UIMessageCenter", "<p>Failed to initialize COM because the BaseHV Desktop global configuration "
                                                    "directory <b><nobr>%1</nobr></b> is not accessible. Please check the "
                                                    "permissions of this directory and of its parent directory.</p>"
                                                    "<p>The application will now terminate.</p>").arg(strUserHome) +
@@ -133,8 +134,8 @@ void UINotificationMessage::cannotInitCOM(HRESULT rc)
 {
     createBlockingMessage(
         QApplication::translate("UIMessageCenter", "Can't init COM ..."),
-        QApplication::translate("UIMessageCenter", "<p>Failed to initialize COM or to find the VirtualBox COM server. Most "
-                                                   "likely, the VirtualBox server is not running or failed to start.</p>"
+        QApplication::translate("UIMessageCenter", "<p>Failed to initialize COM or to find the BaseHV Desktop COM server. Most "
+                                                   "likely, the BaseHV Desktop server is not running or failed to start.</p>"
                                                    "<p>The application will now terminate.</p>") +
         UIErrorString::formatErrorInfo(COMErrorInfo(), rc),
         QString() /* internal name */,
@@ -147,8 +148,8 @@ void UINotificationMessage::cannotHandleRuntimeOption(const QString &strOption)
 {
     createBlockingMessage(
         QApplication::translate("UIMessageCenter", "Incorrect option ..."),
-        QApplication::translate("UIMessageCenter", "<b>%1</b> is an option for the VirtualBox VM runner (VirtualBoxVM) "
-                                                   "application, not the VirtualBox Manager.").arg(strOption),
+        QApplication::translate("UIMessageCenter", "<b>%1</b> is an option for the BaseHV Desktop VM runner (VirtualBoxVM) "
+                                                   "application, not the BaseHV Desktop Manager.").arg(strOption),
         QString() /* internal name */,
         QString() /* help keyword */,
         NotificationType_Warning);
@@ -159,7 +160,7 @@ void UINotificationMessage::cannotStartManager()
 {
     createBlockingMessage(
         QApplication::translate("UIMessageCenter", "Can't start Manager UI ..."),
-        QApplication::translate("UIMessageCenter", "<p>Cannot start the VirtualBox Manager due to local restrictions.</p>"
+        QApplication::translate("UIMessageCenter", "<p>Cannot start the BaseHV Desktop Manager due to local restrictions.</p>"
                                                    "<p>The application will now terminate.</p>"),
         QString() /* internal name */,
         QString() /* help keyword */,
@@ -181,7 +182,7 @@ void UINotificationMessage::cannotStartRuntime()
                                                      "<td>Usage: VirtualBoxVM --startvm &lt;name|UUID&gt;</td>"
                                                      "</tr>"
                                                      "<tr>"
-                                                     "<td>Starts the VirtualBox virtual machine with the given "
+                                                     "<td>Starts the BaseHV Desktop virtual machine with the given "
                                                      "name or unique identifier (UUID).</td>"
                                                      "</tr>");
 
@@ -216,7 +217,7 @@ void UINotificationMessage::remindAboutBetaBuild()
 {
     createMessage(
         QApplication::translate("UIMessageCenter", "BETA build warning!"),
-        QApplication::translate("UIMessageCenter", "You are running a prerelease version of VirtualBox. "
+        QApplication::translate("UIMessageCenter", "You are running a prerelease version of BaseHV Desktop. "
                                                    "This version is not suitable for production use."));
 }
 
@@ -225,7 +226,7 @@ void UINotificationMessage::remindAboutExperimentalBuild()
 {
     createMessage(
         QApplication::translate("UIMessageCenter", "Experimental build warning!"),
-        QApplication::translate("UIMessageCenter", "You are running an EXPERIMENTAL build of VirtualBox. "
+        QApplication::translate("UIMessageCenter", "You are running an EXPERIMENTAL build of BaseHV Desktop. "
                                                    "This version is not suitable for production use."));
 }
 
@@ -304,7 +305,7 @@ void UINotificationMessage::showUpdateNotFound()
 {
     createMessage(
         QApplication::translate("UIMessageCenter", "Nothing to update ..."),
-        QApplication::translate("UIMessageCenter", "You are already running the most recent version of VirtualBox."));
+        QApplication::translate("UIMessageCenter", "You are already running the most recent version of BaseHV Desktop."));
 }
 
 /* static */
@@ -312,8 +313,8 @@ void UINotificationMessage::showUpdateSuccess(const QString &strVersion, const Q
 {
     createMessage(
         QApplication::translate("UIMessageCenter", "New version found ..."),
-        QApplication::translate("UIMessageCenter", "<p>A new version of VirtualBox has been released! Version <b>%1</b> is "
-                                                   "available at <a href=\"https://www.virtualbox.org/\">virtualbox.org</a>.</p>"
+        QApplication::translate("UIMessageCenter", "<p>A new version of BaseHV Desktop has been released! Version <b>%1</b> is "
+                                                   "available at <a href=\"https://github.com/BaseHV/desktop/releases\">GitHub Releases</a>.</p>"
                                                    "<p>You can download this version using the link:</p>"
                                                    "<p><a href=%2>%3</a></p>").arg(strVersion, strLink, strLink));
 }
@@ -966,14 +967,14 @@ void UINotificationMessage::warnAboutVBoxSVCUnavailable()
         QApplication::translate("UIMessageCenter", "VBoxSVC not available!"),
         QApplication::translate("UIMessageCenter", "<p>A critical error has occurred while running the virtual "
                                                    "machine and the machine execution should be stopped.</p>"
-                                                   "<p>For help, please see the Community section on "
-                                                   "<a href=https://www.virtualbox.org>https://www.virtualbox.org</a> "
-                                                   "or your support contract. Please provide the contents of the "
+                                                   "<p>For help, visit the "
+                                                   "<a href=https://github.com/BaseHV/desktop>BaseHV Desktop project</a>. "
+                                                   "Remove private information before sharing the "
                                                    "log file <tt>VBox.log</tt>, "
                                                    "which you can find in the virtual machine log directory, "
                                                    "as well as a description of what you were doing when this error happened. "
                                                    "Note that you can also access the above file by selecting <b>Show Log</b> "
-                                                   "from the <b>Machine</b> menu of the main VirtualBox window.</p>"
+                                                   "from the <b>Machine</b> menu of the main BaseHV Desktop window.</p>"
                                                    "<p>Close the message to power off the machine.</p>"));
 }
 
@@ -981,7 +982,7 @@ void UINotificationMessage::warnAboutVBoxSVCUnavailable()
 void UINotificationMessage::cannotCreateVirtualBoxClient(const CVirtualBoxClient &comClient)
 {
     createBlockingMessage(
-        QApplication::translate("UIMessageCenter", "Can't create VirtualBox client!"),
+        QApplication::translate("UIMessageCenter", "Can't create BaseHV Desktop client!"),
         QApplication::translate("UIMessageCenter", "<p>Failed to create the VirtualBoxClient COM object.</p>"
                                                    "<p>The application will now terminate.</p>") +
         UIErrorString::formatErrorInfo(comClient),
@@ -993,7 +994,7 @@ void UINotificationMessage::cannotCreateVirtualBoxClient(const CVirtualBoxClient
 /* static */
 void UINotificationMessage::cannotAcquireVirtualBox(const CVirtualBoxClient &comClient)
 {
-    QString err = QApplication::translate("UIMessageCenter", "<p>Failed to acquire the VirtualBox COM object.</p>"
+    QString err = QApplication::translate("UIMessageCenter", "<p>Failed to acquire the BaseHV Desktop COM object.</p>"
                                                              "<p>The application will now terminate.</p>");
 #if defined(VBOX_WS_NIX) || defined(VBOX_WS_MAC)
     if (comClient.lastRC() == NS_ERROR_SOCKET_FAIL)
@@ -1004,7 +1005,7 @@ void UINotificationMessage::cannotAcquireVirtualBox(const CVirtualBoxClient &com
 #endif
 
     createBlockingMessage(
-        QApplication::translate("UIMessageCenter", "Can't acquire VirtualBox!"),
+        QApplication::translate("UIMessageCenter", "Can't acquire BaseHV Desktop!"),
         err + UIErrorString::formatErrorInfo(comClient),
         QString() /* internal name */,
         QString() /* help keyword */,
@@ -1045,14 +1046,14 @@ bool UINotificationMessage::cannotAcquireVirtualBoxParameter(const CVirtualBox &
 {
     if (!fCritical)
         createMessage(
-            QApplication::translate("UIMessageCenter", "VirtualBox failure ..."),
-            QApplication::translate("UIMessageCenter", "Failed to acquire VirtualBox parameter.") +
+            QApplication::translate("UIMessageCenter", "BaseHV Desktop failure ..."),
+            QApplication::translate("UIMessageCenter", "Failed to acquire BaseHV Desktop parameter.") +
             UIErrorString::formatErrorInfo(comVBox),
             pParent);
     else
         createBlockingMessage(
-            QApplication::translate("UIMessageCenter", "VirtualBox failure ..."),
-            QApplication::translate("UIMessageCenter", "Failed to acquire VirtualBox parameter.") +
+            QApplication::translate("UIMessageCenter", "BaseHV Desktop failure ..."),
+            QApplication::translate("UIMessageCenter", "Failed to acquire BaseHV Desktop parameter.") +
             UIErrorString::formatErrorInfo(comVBox),
             QString() /* internal name */,
             QString() /* help keyword */,
@@ -1452,8 +1453,8 @@ bool UINotificationMessage::cannotSetExtraData(const CVirtualBox &comVBox,
                                                QWidget *pParent)
 {
     createMessage(
-        QApplication::translate("UIMessageCenter", "VirtualBox failure ..."),
-        QApplication::translate("UIMessageCenter", "Failed to set the global VirtualBox extra data for key "
+        QApplication::translate("UIMessageCenter", "BaseHV Desktop failure ..."),
+        QApplication::translate("UIMessageCenter", "Failed to set the global BaseHV Desktop extra data for key "
                                                    "<i>%1</i> to value <i>{%2}</i>.").arg(strKey, strValue) +
         UIErrorString::formatErrorInfo(comVBox),
         QString() /* internal name */,

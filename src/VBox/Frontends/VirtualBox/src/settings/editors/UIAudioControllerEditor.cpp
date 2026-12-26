@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2019-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 Novavirt Inc. and/or its affiliates.
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -88,7 +89,7 @@ void UIAudioControllerEditor::sltRetranslateUI()
             m_pCombo->setItemText(i, gpConverter->toString(enmType));
         }
         m_pCombo->setToolTip(tr("Virtual sound card type. Depending on this value, "
-                                "VirtualBox will provide different audio hardware to the virtual machine."));
+                                "BaseHV Desktop will provide different audio hardware to the virtual machine."));
     }
 }
 

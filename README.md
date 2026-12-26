@@ -14,6 +14,9 @@ labels still use VirtualBox names. Oracle does not maintain this fork.
 
 ## Building from source
 
+See the [CI guide](.github/ci/README.md) for Linux builds and experimental
+Windows x64 and Apple silicon jobs.
+
 Start with the upstream [build instructions](https://www.virtualbox.org/wiki/Build_instructions)
 for your host platform. The [VirtualBox user guide](https://docs.oracle.com/en/virtualization/virtualbox/index.html)
 describes the upstream software and may differ from this fork.

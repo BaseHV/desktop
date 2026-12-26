@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2010-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 Novavirt Inc. and/or its affiliates.
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -108,7 +109,7 @@ protected:
     {
         setIconText(QApplication::translate("UIActionPool", "Import"));
         setName(QApplication::translate("UIActionPool", "&Import Appliance..."));
-        setStatusTip(QApplication::translate("UIActionPool", "Import an appliance into VirtualBox"));
+        setStatusTip(QApplication::translate("UIActionPool", "Import an appliance into BaseHV Desktop"));
         setToolTip(simplifyText(text()) + (shortcut().isEmpty() ? QString() : QString(" (%1)").arg(shortcut().toString())));
     }
 };
@@ -147,7 +148,7 @@ protected:
     {
         setIconText(QApplication::translate("UIActionPool", "Export"));
         setName(QApplication::translate("UIActionPool", "&Export Appliance..."));
-        setStatusTip(QApplication::translate("UIActionPool", "Export one or more VirtualBox virtual machines as an appliance"));
+        setStatusTip(QApplication::translate("UIActionPool", "Export one or more BaseHV Desktop virtual machines as an appliance"));
         setToolTip(simplifyText(text()) + (shortcut().isEmpty() ? QString() : QString(" (%1)").arg(shortcut().toString())));
     }
 };
@@ -1515,13 +1516,13 @@ protected:
     {
 #if defined(VBOX_WS_MAC)
         setName(QApplication::translate("UIActionPool", "S&how in Finder"));
-        setStatusTip(QApplication::translate("UIActionPool", "Show the VirtualBox Machine Definition files in Finder"));
+        setStatusTip(QApplication::translate("UIActionPool", "Show the virtual machine definition files in Finder"));
 #elif defined(VBOX_WS_WIN)
         setName(QApplication::translate("UIActionPool", "S&how in Explorer"));
-        setStatusTip(QApplication::translate("UIActionPool", "Show the VirtualBox Machine Definition files in Explorer"));
+        setStatusTip(QApplication::translate("UIActionPool", "Show the virtual machine definition files in Explorer"));
 #else
         setName(QApplication::translate("UIActionPool", "S&how in File Manager"));
-        setStatusTip(QApplication::translate("UIActionPool", "Show the VirtualBox Machine Definition files in the File Manager"));
+        setStatusTip(QApplication::translate("UIActionPool", "Show the virtual machine definition files in the File Manager"));
 #endif
     }
 };
@@ -1552,10 +1553,10 @@ protected:
     {
 #if defined(VBOX_WS_MAC)
         setName(QApplication::translate("UIActionPool", "Cr&eate Alias on Desktop"));
-        setStatusTip(QApplication::translate("UIActionPool", "Create alias files to the VirtualBox Machine Definition files on your desktop"));
+        setStatusTip(QApplication::translate("UIActionPool", "Create alias files to the virtual machine definition files on your desktop"));
 #else
         setName(QApplication::translate("UIActionPool", "Cr&eate Shortcut on Desktop"));
-        setStatusTip(QApplication::translate("UIActionPool", "Create shortcut files to the VirtualBox Machine Definition files on your desktop"));
+        setStatusTip(QApplication::translate("UIActionPool", "Create shortcut files to the virtual machine definition files on your desktop"));
 #endif
     }
 };

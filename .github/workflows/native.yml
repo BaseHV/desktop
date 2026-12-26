@@ -10,12 +10,11 @@ on:
 
 permissions:
   contents: read
-concurrency:
-  group: native-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
   native:
+    concurrency:
+      group: native-${{ matrix.platform }}-${{ github.ref }}
+      cancel-in-progress: true
     strategy:
       fail-fast: false
       matrix:
@@ -23,7 +22,7 @@ jobs:
           - os: windows-2022
             platform: windows-amd64
             qt: win64_msvc2022_64
-          - os: macos-15
+          - os: macos-latest
             platform: macos-arm64
             qt: clang_64
     name: ${{ matrix.platform }}
