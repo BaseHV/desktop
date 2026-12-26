@@ -103,11 +103,11 @@ void VBoxAboutDlg::paintEvent(QPaintEvent *)
 
 void VBoxAboutDlg::sltRetranslateUI()
 {
-    setWindowTitle(tr("VirtualBox - About"));
+    setWindowTitle(tr("About %1").arg(VBOX_PRODUCT));
 
     if (m_pLabel)
     {
-        const QString strAboutText = tr("VirtualBox Graphical User Interface");
+        const QString strAboutText(VBOX_PRODUCT);
 #ifdef VBOX_BLEEDING_EDGE
         const QString strVersionText = "EXPERIMENTAL build %1 - " + QString(VBOX_BLEEDING_EDGE);
 #else
@@ -115,7 +115,7 @@ void VBoxAboutDlg::sltRetranslateUI()
 #endif
 #ifdef VBOX_OSE
         m_strAboutText = strAboutText + " " + strVersionText.arg(m_strVersion) + "\n"
-                       + QString("%1 2004-" VBOX_C_YEAR " " VBOX_VENDOR).arg(QChar(0xa9));
+                       + QString("VirtualBox %1 2004-" VBOX_C_YEAR " " VBOX_VENDOR).arg(QChar(0xa9));
 #else
         m_strAboutText = strAboutText + "\n" + strVersionText.arg(m_strVersion);
 #endif
