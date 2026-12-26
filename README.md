@@ -2,6 +2,8 @@
 
 # BaseHV Desktop
 
+[Project roadmap](ROADMAP.md) · [Build and test instructions](.github/ci/README.md) · [Releases](https://github.com/BaseHV/desktop/releases)
+
 BaseHV Desktop is an open-source desktop virtualization project from
 Novavirt, forked from
 [Oracle VirtualBox](https://github.com/VirtualBox/virtualbox).
