@@ -14,7 +14,7 @@ publish support claims and release dates as we validate each platform.
 | Area | Verified in development | Still to verify |
 | --- | --- | --- |
 | Linux x86-64 | GitHub Actions builds the Qt desktop and packages a checksummed installer on Debian 13. | Installation, kernel module loading, VM boot, upgrade and removal on test hosts. |
-| Windows and macOS | CI checks installer XML and app property lists. Experimental [native jobs](https://github.com/BaseHV/desktop/actions/workflows/native.yml) target Windows x64 and Apple silicon. | Complete host builds, installation and driver or system integration on each supported architecture. |
+| Windows and macOS | CI checks installer XML and app property lists. Separate workflows target [Windows x64](https://github.com/BaseHV/desktop/actions/workflows/windows.yml) and [Apple silicon](https://github.com/BaseHV/desktop/actions/workflows/macos.yml). | Complete host builds, installation and driver or system integration on each supported architecture. |
 | Updates | **Check for Updates** compares BaseHV tags against the latest stable GitHub release on request. | Test against a published BaseHV release. Downloads and installation remain manual. |
 | Releases | The workflow checks release tags and separates publishing from pull request builds. | Rehearse a release candidate and verify its downloadable assets. |
 

@@ -1,7 +1,8 @@
 # BaseHV Desktop builds
 
-The Desktop workflow checks pushes, pull requests and manual runs. Linux
-x86-64 is the first native target. It uses Debian 13 for Qt 6.8, initializes
+The [Linux desktop build and releases](https://github.com/BaseHV/desktop/actions/workflows/linux.yml)
+workflow checks pushes, pull requests and manual runs. It builds for Linux
+x86-64 on Debian 13 with Qt 6.8, initializes
 the pinned kBuild submodule, builds the hardened host GUI, runs four IPRT
 tests and verifies the self-extracting installer. VM boot, kernel module loading, signing, Guest
 Additions, bundled manuals and the Validation Kit are outside this job.
@@ -14,7 +15,7 @@ For local checks use `python3 -I configure.py selftest` and
 
 ## Experimental Windows and macOS builds
 
-Open [Windows](https://github.com/BaseHV/desktop/actions/workflows/native.yml) or
+Open [Windows](https://github.com/BaseHV/desktop/actions/workflows/windows.yml) or
 [macOS](https://github.com/BaseHV/desktop/actions/workflows/macos.yml)
 and select the run for your commit. Branch pushes with code changes and pull
 requests start independent Windows x64 and Apple silicon jobs. Each compiles

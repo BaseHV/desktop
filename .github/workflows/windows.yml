@@ -1,6 +1,6 @@
 # Copyright (C) 2026 Novavirt Inc. and/or its affiliates.
 # SPDX-License-Identifier: GPL-3.0-only
-name: Native desktop builds
+name: Windows desktop build
 on:
   push:
     branches: ['**']
