@@ -21,6 +21,18 @@ the GitHub release checker tests with Qt 6.8.3 and runs them with CTest
 before building the desktop with kBuild. One platform can finish even if
 the other fails.
 
+The independent Windows OpenSSL check uses CMake to run the bundled
+source's Configure script and NMake. It builds static libraries, links a
+small client, and verifies that its headers and loaded library agree on
+the version. The desktop and build tools still use their kBuild libraries
+with project-specific symbol names. The check does not publish libraries.
+
+The unsigned Windows job reports compiler warnings without treating them
+as errors. kBuild continues independent targets after a failure to collect
+more diagnostics. Any failed target still blocks the archive. Download
+`diagnostics-windows-amd64` and inspect `out/windows-build.log` for the
+full build output.
+
 A successful host job uploads a seven-day artifact named `windows-amd64` or
 `macos-arm64`. Extract the outer Actions download first. Verify the inner ZIP
 against `SHA256SUMS` with `Get-FileHash` on Windows or `shasum -a 256 -c SHA256SUMS`

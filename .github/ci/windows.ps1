@@ -43,6 +43,23 @@ python -u configure.py --ose --disable-hardening --with-kbuild-path="$PWD\kBuild
 $env:LINK = $previousLink
 $qt = $env:QT_ROOT_DIR.Replace('\','/')
 $opts = "KBUILD_TYPE=release VBOX_WITH_WARNINGS_AS_ERRORS= TOOL_YASM_AS=yasm.exe TOOL_NASM_AS=nasm.exe VBOX_XSLTPROC=xsltproc.exe VBOX_BLD_PYTHON=python.exe VBOX_SVN_REV=$env:GITHUB_RUN_NUMBER VBOX_WITHOUT_HARDENING=1 VBOX_WITH_INSTALLER= VBOX_WITHOUT_ADDITIONS=1 VBOX_WITH_ADDITIONS_PACKING= VBOX_WITHOUT_ADDITIONS_ISO=1 VBOX_WITH_ORACLE_QT= VBOX_WITH_QTGUI=1 PATH_SDK_QT6=$qt PATH_TOOL_QT6=$qt VBOX_PATH_QT=$qt SDK_WINSDK10_VERSION=$ver SDK_WINSDK10_MAX_VERSION=$ver"
+# Use one path spelling for both kBuild's generated targets and prerequisites.
+$buildRoot = "$PWD/out".Replace('\','/')
+$opts += " PATH_OUT_BASE=$buildRoot"
+# The short compiler junction does not include Visual Studio's redistributables.
+$redist = "$tools\redist"
+if (!$env:VCToolsRedistDir) { throw 'MSVC redistributable directory missing' }
+New-Item -ItemType Junction -Path $redist -Target $env:VCToolsRedistDir | Out-Null
+$redist = $redist.Replace('\','/')
+$opts += " PATH_TOOL_VCC143_REDIST=$redist"
+foreach ($arch in 'x64', 'x86') {
+    $crt = "$redist/$arch/Microsoft.VC143.CRT"
+    foreach ($dll in 'msvcp140.dll', 'vcruntime140.dll') {
+        if (!(Test-Path "$crt/$dll")) { throw "Missing $crt/$dll" }
+    }
+    $target = if ($arch -eq 'x64') { 'AMD64' } else { 'X86' }
+    $opts += " PATH_TOOL_VCC143${target}_REDIST_CRT=$crt"
+}
 # Report independent compilation errors together. A failed build still stops packaging.
 New-Item -ItemType Directory -Force out | Out-Null
 try {
