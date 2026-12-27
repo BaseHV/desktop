@@ -61,6 +61,9 @@ and date, then start a new **Unreleased** section above it.
 - Stopped building every pull request commit twice, and skipped desktop builds
   for changes that only touch Markdown files. Branches without a pull request
   now need a manual run. ([#9](https://github.com/BaseHV/desktop/pull/9))
+- Fixed Linux GUI compilation with X11-only Qt builds that omit the
+  native Wayland interface.
+  ([VirtualBox/virtualbox#601](https://github.com/VirtualBox/virtualbox/issues/601))
 - Added an independent Windows check that builds the bundled OpenSSL through
   CMake. The desktop still uses kBuild. ([#1](https://github.com/BaseHV/desktop/pull/1))
 - Fixed `configure.py` writing unquoted values to the generated shell

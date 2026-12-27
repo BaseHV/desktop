@@ -29,6 +29,8 @@ BaseHV Desktop.
   Darwin build fixes ([VirtualBox/virtualbox#747](https://github.com/VirtualBox/virtualbox/pull/747))
 - [@nimabokhar](https://github.com/nimabokhar): report of the Linux
   uninstaller's MIME database permissions ([VirtualBox/virtualbox#1066](https://github.com/VirtualBox/virtualbox/issues/1066))
+- [@bothie](https://github.com/bothie): report of the Linux GUI build
+  failure with Wayland disabled in Qt ([VirtualBox/virtualbox#601](https://github.com/VirtualBox/virtualbox/issues/601))
 - [@MarquisDeGris](https://github.com/MarquisDeGris): report of the missing
   Guest Additions Secure Boot hint ([VirtualBox/virtualbox#1072](https://github.com/VirtualBox/virtualbox/issues/1072))
 
