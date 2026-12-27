@@ -25,7 +25,7 @@ The independent Windows OpenSSL check uses CMake to run the bundled
 source's Configure script and NMake. It builds static libraries, links a
 small client, and verifies that its headers and loaded library agree on
 the version. The desktop and build tools still use their kBuild libraries
-with project-specific symbol names. The check does not publish libraries.
+with their platform-specific configuration. The check does not publish libraries.
 
 The unsigned Windows job reports compiler warnings without treating them
 as errors. kBuild continues independent targets after a failure to collect

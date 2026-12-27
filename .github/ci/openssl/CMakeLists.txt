@@ -12,7 +12,7 @@ ExternalProject_Add(bundled
     BINARY_DIR "${build}"
     DOWNLOAD_COMMAND ""
     UPDATE_COMMAND ""
-    CONFIGURE_COMMAND "${PERL_EXECUTABLE}" "<SOURCE_DIR>/Configure" VC-WIN64A
+    CONFIGURE_COMMAND "${PERL_EXECUTABLE}" "<SOURCE_DIR>/Configure" VC-WIN64A -DRT_OS_WINDOWS
         no-shared no-asm no-tests no-apps no-docs no-quic
     BUILD_COMMAND "${NMAKE}" /nologo build_libs
     BUILD_BYPRODUCTS "${build}/libssl.lib" "${build}/libcrypto.lib"
@@ -20,6 +20,7 @@ ExternalProject_Add(bundled
     LOG_BUILD ON LOG_OUTPUT_ON_FAILURE ON)
 add_executable(link-test check.c)
 add_dependencies(link-test bundled)
+target_compile_definitions(link-test PRIVATE RT_OS_WINDOWS)
 set_property(TARGET link-test PROPERTY MSVC_RUNTIME_LIBRARY MultiThreaded)
 target_include_directories(link-test PRIVATE "${build}/include" "${src}/include")
 target_link_libraries(link-test PRIVATE "${build}/libssl.lib" "${build}/libcrypto.lib"
