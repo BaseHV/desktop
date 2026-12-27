@@ -24,6 +24,8 @@ These people reported problems or proposed fixes to VirtualBox that informed
 changes made here. Listing them does not imply that they work on or endorse
 BaseHV Desktop.
 
+- [@adri22235](https://github.com/adri22235): report of the Linux Qt SDK
+  detection failure ([VirtualBox/virtualbox#923](https://github.com/VirtualBox/virtualbox/issues/923))
 - [@moreaki](https://github.com/moreaki): quoting in the `configure.py` shell
   environment ([VirtualBox/virtualbox#750](https://github.com/VirtualBox/virtualbox/issues/750), [VirtualBox/virtualbox#752](https://github.com/VirtualBox/virtualbox/pull/752)) and
   Darwin build fixes ([VirtualBox/virtualbox#747](https://github.com/VirtualBox/virtualbox/pull/747))
