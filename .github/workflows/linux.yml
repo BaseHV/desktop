@@ -34,6 +34,7 @@ jobs:
             src/VBox/Installer/win/NLS
             src/VBox/Installer/linux
             src/VBox/Additions/linux/installer
+            src/VBox/Additions/x11/Installer
       - name: Test the build configurator
         run: python3 -I configure.py selftest
       - name: Test generated environments and Linux installer scripts

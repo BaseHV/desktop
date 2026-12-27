@@ -6,6 +6,10 @@
   <body>
     <p><ph conkeyref="vbox-conkeyref-phrases/product-name"/> enables you to copy text, image and html content from the GUI on the host to the GUI on a VM, and vice versa. You can also copy content between VMs, with other VMs treated as other host applications when configuring the options. For this to work the latest version of the Guest Additions must be installed on the VM.</p>
     <p>For security reasons, clipboard access can be configured at runtime on a per-VM basis either using the <b outputclass="bold">Shared Clipboard</b> menu item in the <b outputclass="bold">Devices</b> menu of the VM or the <userinput>VBoxManage</userinput> command.</p>
+    <p>In Linux X11 sessions with a nonempty <codeph>XRDP_SESSION</codeph> variable, Guest Additions
+      skip automatic startup of <userinput>VBoxClient --clipboard</userinput> so XRDP can handle
+      clipboard redirection. To use the host clipboard instead, disable clipboard redirection in your
+      RDP client and start <userinput>VBoxClient --clipboard</userinput> manually in the guest.</p>
     <p>The following shared clipboard settings are available:</p>
     <ul id="ul_onq_r24_hcc">
       <li>

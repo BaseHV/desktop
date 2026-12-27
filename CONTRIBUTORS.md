@@ -24,6 +24,8 @@ These people reported problems or proposed fixes to VirtualBox that informed
 changes made here. Listing them does not imply that they work on or endorse
 BaseHV Desktop.
 
+- [@watmud](https://github.com/watmud): report of competing clipboard
+  clients in XRDP sessions ([VirtualBox/virtualbox#926](https://github.com/VirtualBox/virtualbox/issues/926))
 - [@moreaki](https://github.com/moreaki): quoting in the `configure.py` shell
   environment ([VirtualBox/virtualbox#750](https://github.com/VirtualBox/virtualbox/issues/750), [VirtualBox/virtualbox#752](https://github.com/VirtualBox/virtualbox/pull/752)) and
   Darwin build fixes ([VirtualBox/virtualbox#747](https://github.com/VirtualBox/virtualbox/pull/747))

@@ -50,6 +50,9 @@ and date, then start a new **Unreleased** section above it.
 - Fixed the Linux Guest Additions service not logging its Secure Boot setup
   hint at startup.
   ([#1](https://github.com/BaseHV/desktop/pull/1), [VirtualBox/virtualbox#1072](https://github.com/VirtualBox/virtualbox/issues/1072))
+- Stopped the Linux Guest Additions clipboard client from starting
+  automatically in X11 sessions marked by XRDP_SESSION.
+  ([VirtualBox/virtualbox#926](https://github.com/VirtualBox/virtualbox/issues/926))
 
 ### Build and CI
 
