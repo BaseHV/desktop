@@ -1013,8 +1013,8 @@ int main()
  *        commit unless it's into 100% independent parts. If you need to split it up in order
  *        to have sensible commit comments, make the sub-commits as rapid as possible.
  *
- *   <li> If you make a user visible change, such as fixing a reported bug,
- *        make sure you add an entry to doc/manual/user_ChangeLogImpl.xml.
+ *   <li> If you make a notable change, such as fixing a reported bug,
+ *        make sure you add an entry to CHANGELOG.md.
  *
  *   <li> If you are adding files make sure set the right attributes.
  *        svn-ps.sh/cmd was created for this purpose, please make use of it.
