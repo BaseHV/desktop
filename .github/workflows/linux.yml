@@ -4,9 +4,12 @@ name: Linux desktop build and releases
 
 on:
   pull_request:
+    paths-ignore: ['**/*.md', '.coderabbit.yaml']
   push:
-    branches: ['**']
+    branches: [main]
+    # GitHub ignores path filters for tags, so releases always build.
     tags: ['basehv-v*']
+    paths-ignore: ['**/*.md', '.coderabbit.yaml']
   workflow_dispatch:
 
 permissions:

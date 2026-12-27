@@ -1,7 +1,10 @@
 # BaseHV Desktop builds
 
 The [Linux desktop build and releases](https://github.com/BaseHV/desktop/actions/workflows/linux.yml)
-workflow checks pushes, pull requests and manual runs. It builds for Linux
+workflow checks pull requests, pushes to main, release tags and manual runs.
+Changes that only touch Markdown files skip the desktop builds on every
+platform. To build a branch without a pull request, open the workflow in
+Actions and choose **Run workflow**. This workflow builds for Linux
 x86-64 on Debian 13 with Qt 6.8, initializes
 the pinned kBuild submodule, builds the hardened host GUI, runs four IPRT
 tests and verifies the self-extracting installer. VM boot, kernel module loading, signing, Guest
@@ -17,7 +20,7 @@ For local checks use `python3 -I configure.py selftest` and
 
 Open [Windows](https://github.com/BaseHV/desktop/actions/workflows/windows.yml) or
 [macOS](https://github.com/BaseHV/desktop/actions/workflows/macos.yml)
-and select the run for your commit. Branch pushes with code changes and pull
+and select the run for your commit. Pushes to main and pull
 requests start independent Windows x64 and Apple silicon jobs. Each compiles
 the GitHub release checker tests and runs them with CTest
 before building the desktop with kBuild. If GitHub cancels a queued macOS job before assigning a runner,

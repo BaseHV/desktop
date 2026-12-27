@@ -3,9 +3,10 @@
 name: macOS desktop build
 on:
   push:
-    branches: ['**']
+    branches: [main]
     paths-ignore: ['**/*.md', '.coderabbit.yaml']
   pull_request:
+    paths-ignore: ['**/*.md', '.coderabbit.yaml']
   workflow_dispatch:
 
 permissions:
