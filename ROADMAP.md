@@ -121,7 +121,7 @@ uses kBuild. After macOS CI passes, we plan to take these steps in order.
 
 1. Add CMake presets and centralize dependency checks. Keep Qt 6.8 as the
    Linux minimum, test a newer Linux distribution with Qt 6.12, and target
-   Qt 6.12 for official Windows and macOS builds.
+   Qt 6.12 for official Windows and macOS builds. macOS CI uses it now.
 2. Compare CMake-built OpenSSL with the libraries used by the desktop and
    build tools. Verify configuration, linking and runtime behavior on each host.
 3. Migrate the Qt frontend and supporting tools incrementally. Compare clean

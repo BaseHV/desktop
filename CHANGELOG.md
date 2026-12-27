@@ -41,6 +41,9 @@ and date, then start a new **Unreleased** section above it.
 - Changed **Check for Updates** to look up the latest stable BaseHV Desktop
   release on GitHub, only when asked. It does not download or install
   updates. ([#1](https://github.com/BaseHV/desktop/pull/1))
+- Raised the minimum macOS host version to 14.5. Qt 6.12 requires 14.4 and
+  the DXMT graphics library requires 14.5.
+  ([#8](https://github.com/BaseHV/desktop/pull/8))
 
 ### Fixed
 
@@ -71,6 +74,13 @@ and date, then start a new **Unreleased** section above it.
   ([#1](https://github.com/BaseHV/desktop/pull/1), [VirtualBox/virtualbox#747](https://github.com/VirtualBox/virtualbox/pull/747))
 - Limited two MSVC warning exceptions to the bundled OpenSSL files that need
   them. ([#1](https://github.com/BaseHV/desktop/pull/1))
+- Moved macOS CI from Qt 6.8.3 to 6.12.1, which compiles with current Apple
+  SDKs. ([#8](https://github.com/BaseHV/desktop/pull/8))
+- Fixed the macOS DXMT build: it now gets the selected SDK and links a pinned,
+  static LLVM 15.
+  ([#8](https://github.com/BaseHV/desktop/pull/8), [VirtualBox/virtualbox#748](https://github.com/VirtualBox/virtualbox/pull/748))
+- Stopped treating deprecated Apple API warnings as errors on macOS. They are
+  still reported. ([#8](https://github.com/BaseHV/desktop/pull/8))
 
 ### Internal
 

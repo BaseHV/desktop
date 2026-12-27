@@ -19,5 +19,5 @@
 'UNSUPPORTED_HW_MACHINE_MSG' = "This build of @VBOX_PRODUCT@ does not support this hardware architecture.";
 
 'UNSUPPORTED_OS_TLE' = "Unsupported OS version detected!";
-'UNSUPPORTED_OS_MSG' = "This build of @VBOX_PRODUCT@ does not support this version of macOS.";
+'UNSUPPORTED_OS_MSG' = "This build of @VBOX_PRODUCT@ requires macOS 14.5 or later.";
 
