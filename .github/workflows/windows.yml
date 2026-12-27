@@ -3,9 +3,10 @@
 name: Windows desktop build
 on:
   push:
-    branches: ['**']
+    branches: [main]
     paths-ignore: ['**/*.md', '.coderabbit.yaml', '.github/ci/macos.sh', '.github/workflows/macos.yml']
   pull_request:
+    paths-ignore: ['**/*.md', '.coderabbit.yaml', '.github/ci/macos.sh', '.github/workflows/macos.yml']
   workflow_dispatch:
 
 permissions:

@@ -58,6 +58,9 @@ and date, then start a new **Unreleased** section above it.
   ([#1](https://github.com/BaseHV/desktop/pull/1))
 - Added experimental, unsigned Windows x64 and macOS Apple silicon
   workflows. ([#1](https://github.com/BaseHV/desktop/pull/1))
+- Stopped building every pull request commit twice, and skipped desktop builds
+  for changes that only touch Markdown files. Branches without a pull request
+  now need a manual run. ([#9](https://github.com/BaseHV/desktop/pull/9))
 - Added an independent Windows check that builds the bundled OpenSSL through
   CMake. The desktop still uses kBuild. ([#1](https://github.com/BaseHV/desktop/pull/1))
 - Fixed `configure.py` writing unquoted values to the generated shell
