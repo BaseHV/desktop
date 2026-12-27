@@ -11,6 +11,20 @@ on:
 permissions:
   contents: read
 jobs:
+  recover-diagnostics:
+    if: github.event_name == 'push' && github.event.before == 'bc9b50dee1fbd8e93fed712c09b785d3790f8ff3' && github.repository == 'BaseHV/desktop'
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+    steps:
+      - name: Extract compiler errors from the previous Windows job
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/BaseHV/desktop/actions/jobs/160893058845/logs > previous.log
+          grep -Ei 'error [A-Z]+[0-9]+|warning C[0-9]+|not found|No rule to make|kmk: \*\*\*|No such file|cannot open|unresolved external|not recognized|Traceback|Error:' previous.log | cut -c30-360 > errors.txt || true
+          wc -l errors.txt
+          sed -n '1,140p' errors.txt
   native:
     concurrency:
       group: native-${{ matrix.platform }}-${{ github.ref }}

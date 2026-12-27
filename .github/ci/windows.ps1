@@ -44,7 +44,17 @@ $env:LINK = $previousLink
 $qt = $env:QT_ROOT_DIR.Replace('\','/')
 $opts = "KBUILD_TYPE=release TOOL_YASM_AS=yasm.exe TOOL_NASM_AS=nasm.exe VBOX_XSLTPROC=xsltproc.exe VBOX_BLD_PYTHON=python.exe VBOX_SVN_REV=$env:GITHUB_RUN_NUMBER VBOX_WITHOUT_HARDENING=1 VBOX_WITH_INSTALLER= VBOX_WITHOUT_ADDITIONS=1 VBOX_WITH_ADDITIONS_PACKING= VBOX_WITHOUT_ADDITIONS_ISO=1 VBOX_WITH_ORACLE_QT= VBOX_WITH_QTGUI=1 PATH_SDK_QT6=$qt PATH_TOOL_QT6=$qt VBOX_PATH_QT=$qt SDK_WINSDK10_VERSION=$ver SDK_WINSDK10_MAX_VERSION=$ver"
 # Report independent compilation errors together. A failed build still stops packaging.
-cmd.exe /d /c "call env.bat && kmk -k -j4 $opts all"
+New-Item -ItemType Directory -Force out | Out-Null
+try {
+    cmd.exe /d /c "call env.bat && kmk -k -j4 $opts all > out\windows-build.log 2>&1"
+} catch {
+    if (Test-Path out\windows-build.log) {
+        Select-String -Path out\windows-build.log -Pattern 'error [A-Z]+[0-9]+|warning C[0-9]+|not found|No rule to make|kmk: \*\*\*|No such file|not recognized|Error:' |
+            Select-Object -First 100 | ForEach-Object { Write-Host "Build log $($_.LineNumber) $($_.Line)" }
+        Get-Content out\windows-build.log -Tail 20
+    }
+    throw
+}
 $bin = 'out\win.amd64\release\bin'
 foreach ($file in 'VirtualBox.exe', 'VBoxManage.exe') {
     if (!(Test-Path "$bin\$file")) { throw "Missing $file" }
