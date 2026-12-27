@@ -3225,12 +3225,12 @@ class EnvFileWriter(EnvMgrWriter):
                 sValStr = ' '.join(map(str, oVal));
             else:
                 sValStr = str(oVal);
-            super().write_raw(f"{self.sKeyword} {sKey}={sValStr}");
-            return;
+        else:
+            sValStr = str(oVal if oVal else self.oEnvMgr[sKey]);
 
-        if  sKey in self.oEnvMgr.env \
-        and sKey is not None:
-            super().write_raw(f"{self.sKeyword} {sKey}={oVal if oVal else self.oEnvMgr[sKey]}");
+        if self.enmBuildTarget != BuildTarget.WINDOWS:
+            sValStr = shlex.quote(sValStr);
+        super().write_raw(f"{self.sKeyword} {sKey}={sValStr}");
 
     def write_all(self, asPrefixInclude = None, asPrefixExclude = None):
         """

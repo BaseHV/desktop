@@ -29,8 +29,17 @@ jobs:
             src/VBox/Artwork/BaseHV
             src/VBox/Frontends/VirtualBox/src/platform/darwin
             src/VBox/Installer/win/NLS
+            src/VBox/Installer/linux
+            src/VBox/Additions/linux/installer
       - name: Test the build configurator
         run: python3 -I configure.py selftest
+      - name: Test generated environments and Linux installer scripts
+        run: |
+          if ! command -v update-mime-database >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends shared-mime-info
+          fi
+          python3 -I .github/ci/test-scripts.py
       - name: Check desktop resources and installer metadata
         run: python3 -I .github/ci/check.py
       - name: Validate release tag and main branch ancestry
