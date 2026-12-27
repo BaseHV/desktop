@@ -42,10 +42,11 @@ kmk -k -j3 PATH_SDK_MACOSX145="$SDKROOT" VBOX_PATH_MACOSX_SDK="$SDKROOT" VBOX_LL
 app=out/darwin.arm64/release/dist/VirtualBox.app
 test -x "$app/Contents/MacOS/VirtualBox"
 test -x "$app/Contents/MacOS/VBoxManage"
-# The app must not depend on libraries that only exist on the build machine.
+# Catch direct links to common build machine paths. This does not resolve @rpath
+# or prove that the app loads on a clean Mac.
 find "$app" -type f \( -perm -111 -o -name '*.dylib' \) -exec otool -L {} + > out/macos-libraries.log
 if grep -E '^[[:space:]]+(/opt/homebrew|/usr/local|/Users)/' out/macos-libraries.log; then
-    echo "The app links to libraries outside the bundle and macOS." >&2
+    echo "The app links to libraries that only exist on the build machine." >&2
     exit 1
 fi
 plutil -lint "$app/Contents/Info.plist"

@@ -2311,9 +2311,9 @@ class ToolCheck(CheckBase):
 
             if tupleVer:
                 if tupleVer < (10, 4):
-                    self.printWarn(1, f"Found SDK {'.'.join(str(x) for x in tupleVer)} which might be too old for the macOS Guest Additions (< 10.4.4)");
+                    self.printWarn(f"Found SDK {'.'.join(str(x) for x in tupleVer)} which might be too old for the macOS Guest Additions (< 10.4.4)");
                 if tupleVer < (14, 5):
-                    self.printWarn(1, f"Found SDK {'.'.join(str(x) for x in tupleVer)} which might be too old (< 14.5)");
+                    self.printWarn(f"Found SDK {'.'.join(str(x) for x in tupleVer)} which might be too old (< 14.5)");
 
         if  sPath \
         and isDir(sPath):

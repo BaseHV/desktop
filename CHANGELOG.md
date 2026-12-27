@@ -79,6 +79,8 @@ and date, then start a new **Unreleased** section above it.
 - Fixed the macOS DXMT build: it now gets the selected SDK and links a pinned,
   static LLVM 15.
   ([#8](https://github.com/BaseHV/desktop/pull/8), [VirtualBox/virtualbox#748](https://github.com/VirtualBox/virtualbox/pull/748))
+- Fixed the `configure.py` warning about old macOS SDKs, which printed `1`
+  instead of its message. ([#8](https://github.com/BaseHV/desktop/pull/8))
 - Stopped treating deprecated Apple API warnings as errors on macOS. They are
   still reported. ([#8](https://github.com/BaseHV/desktop/pull/8))
 
