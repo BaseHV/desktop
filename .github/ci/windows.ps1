@@ -23,19 +23,24 @@ New-Item -ItemType Directory -Path "$vc\VC\Tools\MSVC" -Force | Out-Null
 New-Item -ItemType Junction -Path "$vc\VC\Tools\MSVC\$env:VCToolsVersion" -Target $env:VCToolsInstallDir | Out-Null
 choco install nasm -y --no-progress
 $env:PATH = "C:\Program Files\NASM;C:\Program Files\Git\usr\bin;$env:PATH"
-python configure.py --ose --with-kbuild-path="$PWD\kBuild\kBuild" --with-win-visualcpp-path=$vc `
+# Link the Qt version tag in the configure probe against the public Qt SDK.
+$previousLink = $env:LINK
+$env:LINK = "$previousLink /DEFAULTLIB:$env:QT_ROOT_DIR\lib\Qt6Core.lib"
+# Unsigned CI inspection only. Hardened Windows hosts require code signing.
+python -u configure.py --ose --disable-hardening --with-kbuild-path="$PWD\kBuild\kBuild" --with-win-visualcpp-path=$vc `
     --with-win-sdk10-path=$kit --disable-win-ddk --disable-win-nsis --disable-win-msi --disable-win-wix `
     --with-qt-path="$env:QT_ROOT_DIR" --disable-additions --disable-docs --disable-dtrace `
     --disable-validationkit --disable-sdl --disable-python --disable-pylint
+$env:LINK = $previousLink
 $qt = $env:QT_ROOT_DIR.Replace('\','/')
-$opts = "KBUILD_TYPE=release VBOX_SVN_REV=$env:GITHUB_RUN_NUMBER VBOX_WITH_INSTALLER= VBOX_WITHOUT_ADDITIONS=1 VBOX_WITH_ADDITIONS_PACKING= VBOX_WITHOUT_ADDITIONS_ISO=1 VBOX_WITH_ORACLE_QT= VBOX_WITH_QTGUI=1 PATH_SDK_QT6=$qt PATH_TOOL_QT6=$qt VBOX_PATH_QT=$qt SDK_WINSDK10_VERSION=$ver SDK_WINSDK10_MAX_VERSION=$ver"
+$opts = "KBUILD_TYPE=release VBOX_SVN_REV=$env:GITHUB_RUN_NUMBER VBOX_WITHOUT_HARDENING=1 VBOX_WITH_INSTALLER= VBOX_WITHOUT_ADDITIONS=1 VBOX_WITH_ADDITIONS_PACKING= VBOX_WITHOUT_ADDITIONS_ISO=1 VBOX_WITH_ORACLE_QT= VBOX_WITH_QTGUI=1 PATH_SDK_QT6=$qt PATH_TOOL_QT6=$qt VBOX_PATH_QT=$qt SDK_WINSDK10_VERSION=$ver SDK_WINSDK10_MAX_VERSION=$ver"
 cmd.exe /d /c "call env.bat && kmk -j4 $opts all"
 $bin = 'out\win.amd64\release\bin'
 foreach ($file in 'VirtualBox.exe', 'VBoxManage.exe') {
     if (!(Test-Path "$bin\$file")) { throw "Missing $file" }
 }
 New-Item -ItemType Directory -Force dist | Out-Null
-$zip = 'BaseHV-Desktop-windows-amd64.zip'
+$zip = 'BaseHV-Desktop-windows-amd64-unsigned-dev.zip'
 tar -a -cf "dist\$zip" -C $bin .
 $hash = (Get-FileHash "dist\$zip").Hash.ToLowerInvariant()
 "$hash  $zip" | Set-Content dist\SHA256SUMS -Encoding ascii

@@ -27,8 +27,10 @@ against `SHA256SUMS` with `Get-FileHash` on Windows or `shasum -a 256 -c SHA256S
 on macOS. If a build fails, look for the first error in the failed step
 and a five-day diagnostics artifact when logs are available.
 
-These are unsigned development outputs for inspection. The Windows archive
-contains build binaries and the macOS archive preserves the app bundle.
+These are unsigned development outputs for inspection. Windows uses the upstream
+`--disable-hardening` developer option because hardened builds require signing.
+Do not install these binaries or distribute them as a release. The Windows
+archive contains build binaries and the macOS archive preserves the app bundle.
 The jobs do not produce an MSI or DMG, install drivers, bundle Guest Additions,
 test VM startup or publish releases. A passing release checker alone does
 not establish a working host build.
