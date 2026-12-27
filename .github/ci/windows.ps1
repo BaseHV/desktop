@@ -21,8 +21,12 @@ foreach ($dir in 'Include', 'Lib', 'bin') {
 $vc = "$tools\$env:VCToolsVersion"
 New-Item -ItemType Directory -Path "$vc\VC\Tools\MSVC" -Force | Out-Null
 New-Item -ItemType Junction -Path "$vc\VC\Tools\MSVC\$env:VCToolsVersion" -Target $env:VCToolsInstallDir | Out-Null
+Invoke-WebRequest 'https://www.tortall.net/projects/yasm/releases/yasm-1.3.0-win64.exe' -OutFile "$tools\yasm.exe"
+if ((Get-FileHash "$tools\yasm.exe").Hash -ne 'd160b1d97266f3f28a71b4420a0ad2cd088a7977c2dd3b25af155652d8d8d91f') {
+    throw 'Wrong Yasm checksum'
+}
 choco install nasm -y --no-progress
-$env:PATH = "C:\Program Files\NASM;C:\Program Files\Git\usr\bin;$env:PATH"
+$env:PATH = "$tools;C:\Program Files\NASM;C:\Program Files\Git\usr\bin;$env:PATH"
 # Link the Qt version tag in the configure probe against the public Qt SDK.
 $previousLink = $env:LINK
 $env:LINK = "$previousLink /DEFAULTLIB:$env:QT_ROOT_DIR\lib\Qt6Core.lib"
@@ -33,7 +37,7 @@ python -u configure.py --ose --disable-hardening --with-kbuild-path="$PWD\kBuild
     --disable-validationkit --disable-sdl --disable-python --disable-pylint
 $env:LINK = $previousLink
 $qt = $env:QT_ROOT_DIR.Replace('\','/')
-$opts = "KBUILD_TYPE=release VBOX_SVN_REV=$env:GITHUB_RUN_NUMBER VBOX_WITHOUT_HARDENING=1 VBOX_WITH_INSTALLER= VBOX_WITHOUT_ADDITIONS=1 VBOX_WITH_ADDITIONS_PACKING= VBOX_WITHOUT_ADDITIONS_ISO=1 VBOX_WITH_ORACLE_QT= VBOX_WITH_QTGUI=1 PATH_SDK_QT6=$qt PATH_TOOL_QT6=$qt VBOX_PATH_QT=$qt SDK_WINSDK10_VERSION=$ver SDK_WINSDK10_MAX_VERSION=$ver"
+$opts = "KBUILD_TYPE=release TOOL_YASM_AS=yasm.exe TOOL_NASM_AS=nasm.exe VBOX_XSLTPROC=xsltproc.exe VBOX_BLD_PYTHON=python.exe VBOX_SVN_REV=$env:GITHUB_RUN_NUMBER VBOX_WITHOUT_HARDENING=1 VBOX_WITH_INSTALLER= VBOX_WITHOUT_ADDITIONS=1 VBOX_WITH_ADDITIONS_PACKING= VBOX_WITHOUT_ADDITIONS_ISO=1 VBOX_WITH_ORACLE_QT= VBOX_WITH_QTGUI=1 PATH_SDK_QT6=$qt PATH_TOOL_QT6=$qt VBOX_PATH_QT=$qt SDK_WINSDK10_VERSION=$ver SDK_WINSDK10_MAX_VERSION=$ver"
 cmd.exe /d /c "call env.bat && kmk -j4 $opts all"
 $bin = 'out\win.amd64\release\bin'
 foreach ($file in 'VirtualBox.exe', 'VBoxManage.exe') {

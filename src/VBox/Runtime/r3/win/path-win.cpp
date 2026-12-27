@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2006-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 Novavirt Inc. and/or its affiliates.
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -106,8 +107,8 @@ RTDECL(int) RTPathReal(const char *pszPath, char *pszRealPath, size_t cchRealPat
     {
         LPWSTR lpFile;
         WCHAR  wsz[RTPATH_MAX];
-        rc = GetFullPathNameW((LPCWSTR)pwszPath, RT_ELEMENTS(wsz), &wsz[0], &lpFile);
-        if (rc > 0 && rc < RT_ELEMENTS(wsz))
+        DWORD const cwc = GetFullPathNameW((LPCWSTR)pwszPath, RT_ELEMENTS(wsz), &wsz[0], &lpFile);
+        if (cwc > 0 && cwc < RT_ELEMENTS(wsz))
         {
             /* Check that it exists. (Use RTPathAbs() to just resolve the name.) */
             DWORD dwAttr = GetFileAttributesW(wsz);
@@ -116,7 +117,7 @@ RTDECL(int) RTPathReal(const char *pszPath, char *pszRealPath, size_t cchRealPat
             else
                 rc = RTErrConvertFromWin32(GetLastError());
         }
-        else if (rc <= 0)
+        else if (cwc == 0)
             rc = RTErrConvertFromWin32(GetLastError());
         else
             rc = VERR_FILENAME_TOO_LONG;
