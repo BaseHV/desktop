@@ -91,6 +91,9 @@ and date, then start a new **Unreleased** section above it.
 
 - Stored the Win32 path length in its own `DWORD` in `RTPathReal` instead of
   reusing the status code variable. ([#1](https://github.com/BaseHV/desktop/pull/1))
+- Updated the desktop interface to compile with Qt 6.12, replacing deprecated
+  macros and adding missing includes.
+  ([#8](https://github.com/BaseHV/desktop/pull/8))
 
 ### Documentation and project
 

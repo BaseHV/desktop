@@ -49,7 +49,7 @@
    internally in plevent.c. Because moc doesn't seems to respect
    #ifdefs, we still have to include the definition of the class.
    very silly. */
-# if !defined(Q_OS_MAC)  && !defined(Q_OS_OS2)
+# if !defined(Q_OS_MACOS)  && !defined(Q_OS_OS2)
 XPCOMEventQSocketListener *COMBase::sSocketListener = 0;
 
 # endif
