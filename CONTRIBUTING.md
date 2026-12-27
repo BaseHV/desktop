@@ -40,6 +40,9 @@ details out of public issues and pull requests.
   makes the scope clear.
 - Keep the diff focused. Reproduce the problem, run the relevant checks
   and add a regression test where practical. Update affected documentation.
+- Add notable changes, including internal, build and documentation work, to
+  [CHANGELOG.md](./CHANGELOG.md). You can add yourself to
+  [CONTRIBUTORS.md](./CONTRIBUTORS.md) in the same PR.
 - Check for new claims or overlapping PRs once more. Open a pull request
   against [BaseHV/desktop](https://github.com/BaseHV/desktop) `main`.
   You can create a branch and submit a PR without prior maintainer approval.

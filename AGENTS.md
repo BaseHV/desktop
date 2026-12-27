@@ -340,10 +340,24 @@ When debugging:
 
 ## 11. Documentation Expectations
 
+Record every notable change in [CHANGELOG.md](./CHANGELOG.md) under
+**Unreleased**, in the same PR as the change. This includes builds, CI,
+packaging, dependencies, security, internal code, documentation and
+project policy as well as user-visible behavior. Follow the
+[entry rules](./CHANGELOG.md#how-to-add-an-entry) there.
+
+Do not add BaseHV entries to `doc/manual/user_ChangeLogImpl.xml`. It is the
+inherited VirtualBox changelog and stays in the tree because the manual
+build uses it.
+
+When a change builds on someone else's report or patch, credit them in
+[CONTRIBUTORS.md](./CONTRIBUTORS.md). Contributors add their own names. Do
+not add a person to the BaseHV Desktop list unless they ask, and never
+record email addresses there.
+
 If behavior changes, update the matching documentation:
 
 - `doc/manual/` for user-visible behavior and command-line docs
-- `doc/manual/user_ChangeLogImpl.xml` for user-visible fixes or changes
 - `VBoxManage` manpage sources when flags or semantics change
 - inline Doxygen / source comments when implementation details change
 
@@ -388,6 +402,7 @@ When proposing or completing a change, include:
 - [ ] Avoided unnecessary churn in vendored code, toolchains, and generated files
 - [ ] Built and tested the narrowest relevant targets when practical
 - [ ] Documented untested areas and manual validation steps
-- [ ] Updated manual/manpage/changelog docs for user-visible behavior changes
+- [ ] Added a `CHANGELOG.md` entry for each notable change
+- [ ] Updated manual/manpage docs for user-visible behavior changes
 - [ ] Ran `scm` to check files against basic linter
 - [ ] Checked claims and duplicates, claimed the BaseHV issue if there is one, and kept changes on a topic branch
