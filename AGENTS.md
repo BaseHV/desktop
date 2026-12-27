@@ -1,7 +1,6 @@
-# AGENTS.md — VirtualBox (`trunk/`)
+# AGENTS.md — BaseHV Desktop
 
-This file defines how coding agents should work in the VirtualBox source tree.
-It applies to both the internal SVN repository and the public GitHub mirror.
+These instructions apply to the BaseHV Desktop fork.
 
 If a more specific `AGENTS.md` exists in a subdirectory, follow the nearest one.
 Also follow repo-local coding-guideline documents referenced below; several
@@ -9,17 +8,22 @@ subtrees have stricter local rules than the tree-wide defaults.
 
 ## 1. Repository Model
 
-VirtualBox development is centered on SVN:
+Use Git and GitHub for BaseHV/desktop. Start each independent change on a
+new topic branch from current `main`. Continue on that branch for review
+fixes. Oracle's SVN workflow applies only to upstream submissions.
 
-- The canonical repository is SVN.
-- The GitHub repository is a public mirror and may lag SVN.
-- Oracle-internal work always lands in SVN.
-- External contributors typically collaborate through GitHub issues and pull requests.
+Before taking an issue, follow [the claim checks](./CONTRIBUTING.md#before-you-start).
+Check assignments, comments, linked work and related PRs in the fork and
+any relevant upstream repository. Skip duplicate work and issues with a
+live claim. If you cannot verify ownership, flag the uncertainty and
+choose another issue.
 
-Do not assume GitHub reflects the newest internal state when investigating
-regressions or deciding whether a problem is already fixed.
-
-Assume git commands will not work. Always start with svn.
+Before starting work on an available BaseHV/desktop issue, post a short
+comment claiming it. Claims expire without visible progress; follow
+[how long claims last](./CONTRIBUTING.md#how-long-claims-last) to keep a
+claim live or take over an expired one. If you stop, post an update
+releasing the issue. Do not post claims on upstream issues unless the
+user asks.
 
 ## 2. Default Agent Workflow
 
@@ -33,7 +37,8 @@ Agents should normally:
 
 Do not:
 
-- create commits, branches, tags, or pushes unless explicitly asked by the user
+- push directly to main or overwrite someone else's branch
+- merge, tag or publish a release without explicit authorization
 - rewrite history
 - make opportunistic refactors unrelated to the task
 - edit fetched toolchains, vendored code, or build-system internals unless the task requires it
@@ -41,9 +46,9 @@ Do not:
 
 ## 3. Tree Layout
 
-Important top-level locations under `trunk/`:
+Important top-level locations at the repository root:
 
-- `.github/` — mirror-facing GitHub workflows and templates
+- `.github/` — GitHub workflows and templates
 - `debian/` — Debian packaging
 - `doc/` — coding guidelines, manual sources, and technical documentation
 - `include/` — public/internal headers, including IPRT headers
@@ -54,7 +59,7 @@ Important top-level locations under `trunk/`:
 - `LocalConfig.kmk` — local, machine-specific configuration; do not commit user-local tweaks
 - `out/` — build outputs; do not hand-edit
 
-Additionally, these are the important locations under `trunk/src/`:
+Additionally, these are the important locations under `src/`:
 - `libs/` - Most 3rd party libraries currently in use in VirtualBox code.
 - `VBox/Additions` - Guest aditions, this gets packaged up and installed by the end-user on VMs running in VirtualBox
 - `VBox/Debugger` - Built-in VM debugger (examine and control low level VM state).
@@ -309,11 +314,7 @@ When a task touches a vulnerability or possible vulnerability:
 - minimize disclosure in code comments, commit text, and reviews
 - follow `SECURITY.md`
 
-Public reporting guidance in this repo is:
-
-- `SECURITY.md`
-- Oracle security reports go to `secalert_us@oracle.com`
-- external reporters should use Oracle's vulnerability reporting process, not GitHub issues
+Use the private reporting channel in SECURITY.md for BaseHV Desktop.
 
 Security-related feature ideas that are not vulnerability reports may still go
 through normal GitHub issue flow.
@@ -339,10 +340,24 @@ When debugging:
 
 ## 11. Documentation Expectations
 
+Record every notable change in [CHANGELOG.md](./CHANGELOG.md) under
+**Unreleased**, in the same PR as the change. This includes builds, CI,
+packaging, dependencies, security, internal code, documentation and
+project policy as well as user-visible behavior. Follow the
+[entry rules](./CHANGELOG.md#how-to-add-an-entry) there.
+
+Do not add BaseHV entries to `doc/manual/user_ChangeLogImpl.xml`. It is the
+inherited VirtualBox changelog and stays in the tree because the manual
+build uses it.
+
+When a change builds on someone else's report or patch, credit them in
+[CONTRIBUTORS.md](./CONTRIBUTORS.md). Contributors add their own names. Do
+not add a person to the BaseHV Desktop list unless they ask, and never
+record email addresses there.
+
 If behavior changes, update the matching documentation:
 
 - `doc/manual/` for user-visible behavior and command-line docs
-- `doc/manual/user_ChangeLogImpl.xml` for user-visible fixes or changes
 - `VBoxManage` manpage sources when flags or semantics change
 - inline Doxygen / source comments when implementation details change
 
@@ -351,19 +366,17 @@ manual or command documentation.
 
 ## 12. Contribution Workflow Notes
 
-For GitHub-facing contributions, `CONTRIBUTING.md` adds requirements:
+Follow [CONTRIBUTING.md](./CONTRIBUTING.md). A request to implement a
+change authorizes claiming its BaseHV/desktop issue and posting progress
+or release updates there, creating a topic branch, committing the scoped
+changes, pushing that branch and opening a pull request against
+BaseHV/desktop main without separate approval for each step. Respect
+requests for local-only work, a draft, or a different target. A question
+or review alone does not authorize publishing changes.
 
-- non-security bugs and enhancements should have a GitHub issue
-- pull requests require a signed Oracle Contributor Agreement
-- commits intended for PRs need `Signed-off-by:`
-
-Agents should not create commits on their own, but should keep these rules in
-mind when preparing patches for external contribution.
-
-If adding new SVN files for later human submission:
-
-- preserve the standard file header format
-- remind the human to use `svn-ps.sh -a` / `svn-ps.cmd -a` to set properties correctly
+Check for competing work again before opening a PR. Link upstream reports
+with a fully qualified reference. Keep submissions in this fork unless
+the user explicitly requests an upstream submission.
 
 ## 13. Review And Change Expectations
 
@@ -389,6 +402,7 @@ When proposing or completing a change, include:
 - [ ] Avoided unnecessary churn in vendored code, toolchains, and generated files
 - [ ] Built and tested the narrowest relevant targets when practical
 - [ ] Documented untested areas and manual validation steps
-- [ ] Updated manual/manpage/changelog docs for user-visible behavior changes
+- [ ] Added a `CHANGELOG.md` entry for each notable change
+- [ ] Updated manual/manpage docs for user-visible behavior changes
 - [ ] Ran `scm` to check files against basic linter
-- [ ] Did not create commits, branches, or pushes unless explicitly requested
+- [ ] Checked claims and duplicates, claimed the BaseHV issue if there is one, and kept changes on a topic branch
