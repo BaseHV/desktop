@@ -1,39 +1,57 @@
-# Reporting security vulnerabilities
+# BaseHV Desktop security policy
 
-Oracle values the independent security research community and believes that
-responsible disclosure of security vulnerabilities helps us ensure the security
-and privacy of all our users.
+[Report a vulnerability privately to the BaseHV Desktop maintainers](https://github.com/BaseHV/desktop/security/advisories/new).
 
-Please do NOT raise a GitHub Issue to report a security vulnerability. If you
-believe you have found a security vulnerability, please submit a report to
-[secalert_us@oracle.com][1] preferably with a proof of concept. Please review
-some additional information on [how to report security vulnerabilities to Oracle][2].
-We encourage people who contact Oracle Security to use email encryption using
-[our encryption key][3].
+If you suspect a security issue, use the private form even if you are unsure
+of its impact. You can also open the repository’s **Security** tab and select
+**Report a vulnerability**. Keep sensitive details out of public issues,
+discussions, pull requests and CI logs.
 
-We ask that you do not use other channels or contact the project maintainers
-directly.
+## Scope and supported versions
 
-Non-vulnerability related security issues including ideas for new or improved
-security features are welcome on GitHub Issues.
+This policy covers Novavirt’s BaseHV Desktop fork, including the hypervisor,
+device emulation, host drivers and services, Guest Tools, installers, updates
+and release infrastructure. Examples include a guest accessing host data
+without permission, one VM reading another VM’s memory, or an installer
+accepting a tampered download.
 
-## Security updates, alerts and bulletins
+BaseHV Desktop is in development. There are no supported stable releases
+yet. We welcome reports against development builds and source checkouts.
+Include the exact commit or CI run if you can. Use unsigned development
+builds only on isolated test systems.
 
-Security updates will be released on a regular cadence. Many of our projects
-will typically release security fixes in conjunction with the
-Oracle Critical Patch Update program. Additional
-information, including past advisories, is available on our [security alerts][4]
-page.
+If the problem affects BaseHV Desktop and may also affect Oracle VirtualBox
+or a bundled dependency, mention that in your private report. You do not
+need to reproduce it upstream first. For an issue specific to Oracle’s
+distribution or proprietary Extension Pack, follow
+[Oracle’s vulnerability reporting process](https://www.oracle.com/corporate/security-practices/assurance/vulnerability/reporting.html).
 
-## Security-related information
+## What to include
 
-We will provide security related information such as a threat model, considerations
-for secure use, or any known security issues in our documentation. Please note
-that labs and sample code are intended to demonstrate a concept and may not be
-sufficiently hardened for production use.
+- A short description of the impact, the access required and which user,
+  guest or host could be affected.
+- The BaseHV Desktop version, commit or build URL, host OS and CPU
+  architecture. Include the guest OS and Guest Tools version if relevant.
+- The smallest set of steps that demonstrates the problem, what you expected
+  and what happened. Note any relevant VM settings, such as shared folders,
+  clipboard sharing, USB passthrough or network mode.
+- Redacted log excerpts or a minimal test case, if available.
 
-[1]: mailto:secalert_us@oracle.com
-[2]: https://www.oracle.com/corporate/security-practices/assurance/vulnerability/reporting.html
-[3]: https://www.oracle.com/security-alerts/encryptionkey.html
-[4]: https://www.oracle.com/security-alerts/
+Only test systems you own or have permission to assess. Do not send passwords,
+tokens, private keys, personal data, full VM images or memory dumps. If more
+evidence is needed, discuss how to share it in the private report first.
 
+## Coordination and updates
+
+Use the private report for follow-up questions and proposed fixes. Please
+coordinate disclosure timing with the maintainers so affected projects can
+prepare fixes. Let us know if you would like public credit and which name
+to use.
+
+Check [security advisories](https://github.com/BaseHV/desktop/security/advisories)
+for published findings and [release notes](https://github.com/BaseHV/desktop/releases)
+for available updates. BaseHV Desktop follows its own release schedule.
+
+For ordinary bugs, use [Issues](https://github.com/BaseHV/desktop/issues/new/choose).
+For security feature proposals that do not disclose a vulnerability, use
+[Discussions](https://github.com/BaseHV/desktop/discussions).
