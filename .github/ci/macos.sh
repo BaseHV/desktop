@@ -7,7 +7,12 @@ export HOMEBREW_NO_AUTO_UPDATE=1
 brew install nasm yasm pkgconf acpica glslang libxslt openssl@3
 export PATH="$(brew --prefix libxslt)/bin:$PATH"
 export PKG_CONFIG_PATH="$(brew --prefix openssl@3)/lib/pkgconfig:$QT_ROOT_DIR/lib/pkgconfig:${PKG_CONFIG_PATH:-}"
-python3 configure.py --ose --with-kbuild-path="$PWD/kBuild/kBuild" \
+# Xcode's compiler lives in its selected toolchain, not Developer/usr/bin.
+clang_path="$(xcrun --find clang)"
+toolchain="${clang_path%/usr/bin/clang}"
+"$toolchain/usr/bin/clang" --version
+xcodebuild -version
+python3 configure.py --ose --with-xcode-path="$toolchain" --with-kbuild-path="$PWD/kBuild/kBuild" \
     --with-macossdk-path="$(xcrun --sdk macosx --show-sdk-path)" \
     --with-qt-path="$QT_ROOT_DIR" --disable-additions --disable-docs \
     --disable-validationkit --disable-sdl --disable-python --disable-pylint --disable-dtrace

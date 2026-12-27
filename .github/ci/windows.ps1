@@ -25,6 +25,11 @@ Invoke-WebRequest 'https://www.tortall.net/projects/yasm/releases/yasm-1.3.0-win
 if ((Get-FileHash "$tools\yasm.exe").Hash -ne 'd160b1d97266f3f28a71b4420a0ad2cd088a7977c2dd3b25af155652d8d8d91f') {
     throw 'Wrong Yasm checksum'
 }
+# The pinned win64 Yasm binary imports MSVCR100.dll.
+if (!(Test-Path "$env:SystemRoot\System32\msvcr100.dll")) {
+    choco install vcredist2010 -y --no-progress
+}
+& "$tools\yasm.exe" --version
 choco install nasm -y --no-progress
 $env:PATH = "$tools;C:\Program Files\NASM;C:\Program Files\Git\usr\bin;$env:PATH"
 # Link the Qt version tag in the configure probe against the public Qt SDK.
