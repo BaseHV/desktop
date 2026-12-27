@@ -24,7 +24,7 @@ describes the upstream software and may differ from this fork.
 ## Contributing
 
 Send changes for BaseHV Desktop to [BaseHV/desktop](https://github.com/BaseHV/desktop).
-The [contribution guide](./CONTRIBUTING.md) describes upstream procedures.
+Read the [contribution guide](./CONTRIBUTING.md) to check for existing work and submit a PR.
 For suspected vulnerabilities, follow the [BaseHV Desktop security policy](./SECURITY.md)
 and [report privately](https://github.com/BaseHV/desktop/security/advisories/new).
 
