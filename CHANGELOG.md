@@ -44,6 +44,9 @@ and date, then start a new **Unreleased** section above it.
 
 ### Fixed
 
+- Fixed a premature hostname error when typing a domain name in the
+  unattended installation wizard.
+  ([VirtualBox/virtualbox#994](https://github.com/VirtualBox/virtualbox/issues/994))
 - Fixed the Linux uninstaller leaving the shared MIME database unreadable to
   other users when run with a restrictive umask.
   ([#1](https://github.com/BaseHV/desktop/pull/1), [VirtualBox/virtualbox#1066](https://github.com/VirtualBox/virtualbox/issues/1066))
