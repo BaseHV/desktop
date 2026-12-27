@@ -40,6 +40,26 @@ class DesktopScripts(unittest.TestCase):
             self.assertEqual((md / "mime.cache").stat().st_mode & 0o777, 0o644)
             self.assertEqual((md / "private").stat().st_mode & 0o777, 0o600)
 
+    def test_x11_session_clients(self):
+        source = (vbox / "Additions/x11/Installer/98vboxadd-xclient").read_text()
+        # Stand in for the guest device and record calls without starting any clients.
+        script = source.replace("/dev/vboxguest", "/dev/null").replace("/usr/bin/VBoxClient", "record")
+        script = 'record() { echo "$1"; }\n' + script
+        other = ["--seamless", "--draganddrop", "--checkhostversion", "--vmsvga-session"]
+        with tempfile.TemporaryDirectory() as home:
+            for variables, expected in (
+                ({}, ["--clipboard"] + other),
+                ({"XRDP_SESSION": ""}, ["--clipboard"] + other),
+                ({"XRDP_SESSION": "1"}, other),
+                ({"XRDP_SESSION": "3142"}, other),
+                ({"SSH_CONNECTION": "remote"}, []),
+                ({"SSH_CONNECTION": "remote", "XRDP_SESSION": "1"}, []),
+            ):
+                with self.subTest(variables=variables):
+                    output = subprocess.check_output(["sh", "-c", script], text=True,
+                                                     env={"HOME": home, **variables})
+                    self.assertEqual(output.splitlines(), expected)
+
     def test_guest_signing_hint(self):
         source = (vbox / "Additions/linux/installer/vboxadd.sh").read_text()
         start = source[source.index("\nstart()\n"):].split("\n}", 1)[0] + "\n}\n"
