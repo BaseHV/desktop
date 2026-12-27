@@ -1778,6 +1778,11 @@ class LibraryCheck(CheckBase):
             self.asLibFiles = [];
             self.asCompilerArgs.extend([ '-F', os.path.join(sPathBase, 'lib') ]);
             self.asLinkerArgs.extend([ '-framework', 'QtCore' ]);
+        elif sPathBase and self.enmBuildTarget == BuildTarget.LINUX \
+        and isFile(os.path.join(sPathBase, 'lib', 'libQt6Core.so')) \
+        and not isFile(os.path.join(sPathBase, 'lib', 'libQt6CoreVBox.so')):
+            # A stock Linux Qt SDK uses unsuffixed libraries and plugins.
+            self.asLibFiles = [ 'libQt6Core' ];
         elif sPathBase:
             self.asLibFiles = [ 'libQt6CoreVBox' ];
             g_oEnv.set('VBOX_WITH_ORACLE_QT', '1');

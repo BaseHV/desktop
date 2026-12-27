@@ -28,6 +28,29 @@ class DesktopScripts(unittest.TestCase):
                 result = subprocess.check_output(["sh", "-ec", script], text=True)
                 self.assertEqual(result, path + "|one two")
 
+    def test_linux_qt_sdk(self):
+        for libraries, expected in (
+            (["Qt6Core"], "Qt6Core"),
+            (["Qt6CoreVBox"], "Qt6CoreVBox"),
+            (["Qt6Core", "Qt6CoreVBox"], "Qt6CoreVBox"),
+        ):
+            with self.subTest(libraries=libraries), tempfile.TemporaryDirectory() as tmp:
+                lib = Path(tmp) / "lib"
+                lib.mkdir()
+                for name in libraries:
+                    (lib / ("lib" + name + ".so")).touch()
+                cfg = runpy.run_path(str(root / "configure.py"))
+                env = cfg["g_oEnv"]
+                env.unset("VBOX_WITH_ORACLE_QT")
+                qt = cfg["LibraryCheck"]("qt", [], [], enmBuildTarget=cfg["BuildTarget"].LINUX,
+                                         sSdkName="QT6")
+                qt.sRootPath = tmp
+                self.assertTrue(qt.checkCallback_qt())
+                self.assertEqual(qt.asLibFiles, ["lib" + expected])
+                self.assertEqual(qt.asLibPaths[0], str(lib))
+                self.assertEqual(env["VBOX_PATH_QT"], tmp)
+                self.assertEqual(env.env.get("VBOX_WITH_ORACLE_QT"), "1" if expected == "Qt6CoreVBox" else None)
+
     def test_mime_cache(self):
         source = (vbox / "Installer/linux/uninstall.sh").read_text()
         command, = (line for line in source.splitlines() if "update-mime-database /usr/share/mime" in line)
