@@ -13,6 +13,7 @@
     <key>CFBundleGetInfoString</key>            <string>@VBOX_PRODUCT@ Manager @VBOX_VERSION_STRING@, © 2007-@VBOX_C_YEAR@ Oracle and/or its affiliates. © 2026 Novavirt Inc. and/or its affiliates.</string>
     <key>CFBundleIconFile</key>                 <string>virtualbox</string>
     <key>CFBundleInfoDictionaryVersion</key>    <string>6.0</string>
+    <key>LSMinimumSystemVersion</key>           <string>14.5</string>
     <key>LSCanProvideIMVideoDataSource</key>    <false/>
     <key>NSHighResolutionCapable</key>          <true/>
     <key>NSSupportsAutomaticGraphicsSwitching</key><true/>

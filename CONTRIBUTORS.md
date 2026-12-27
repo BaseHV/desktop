@@ -26,7 +26,8 @@ BaseHV Desktop.
 
 - [@moreaki](https://github.com/moreaki): quoting in the `configure.py` shell
   environment ([VirtualBox/virtualbox#750](https://github.com/VirtualBox/virtualbox/issues/750), [VirtualBox/virtualbox#752](https://github.com/VirtualBox/virtualbox/pull/752)) and
-  Darwin build fixes ([VirtualBox/virtualbox#747](https://github.com/VirtualBox/virtualbox/pull/747))
+  Darwin and DXMT build fixes ([VirtualBox/virtualbox#747](https://github.com/VirtualBox/virtualbox/pull/747),
+  [VirtualBox/virtualbox#748](https://github.com/VirtualBox/virtualbox/pull/748))
 - [@nimabokhar](https://github.com/nimabokhar): report of the Linux
   uninstaller's MIME database permissions ([VirtualBox/virtualbox#1066](https://github.com/VirtualBox/virtualbox/issues/1066))
 - [@MarquisDeGris](https://github.com/MarquisDeGris): report of the missing

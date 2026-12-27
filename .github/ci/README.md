@@ -22,9 +22,13 @@ Open [Windows](https://github.com/BaseHV/desktop/actions/workflows/windows.yml) 
 [macOS](https://github.com/BaseHV/desktop/actions/workflows/macos.yml)
 and select the run for your commit. Pushes to main and pull
 requests start independent Windows x64 and Apple silicon jobs. Each compiles
-the GitHub release checker tests with Qt 6.8.3 and runs them with CTest
+the GitHub release checker tests and runs them with CTest
 before building the desktop with kBuild. If GitHub cancels a queued macOS job before assigning a runner,
 retry the macOS workflow independently of Windows.
+
+Windows uses Qt 6.8.3. macOS uses Qt 6.12.1 and targets macOS 14.5 or later.
+The macOS job downloads the official LLVM 15.0.7 build, verifies its
+checksum and links it statically into the DXMT graphics library.
 
 The independent Windows OpenSSL check uses CMake to run the bundled
 source's Configure script and NMake. It builds static libraries, links a

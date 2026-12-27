@@ -499,21 +499,6 @@ class SHARED_LIBRARY_STUFF UIExtraDataMetaDefs : public QObject
 {
     Q_OBJECT;
 
-    /* Menu related stuff: */
-    Q_ENUMS(MenuType);
-    Q_ENUMS(MenuApplicationActionType);
-    Q_ENUMS(MenuHelpActionType);
-    Q_ENUMS(RuntimeMenuMachineActionType);
-    Q_ENUMS(RuntimeMenuViewActionType);
-    Q_ENUMS(RuntimeMenuInputActionType);
-    Q_ENUMS(RuntimeMenuDevicesActionType);
-#ifdef VBOX_WITH_DEBUGGER_GUI
-    Q_ENUMS(RuntimeMenuDebuggerActionType);
-#endif
-#ifdef VBOX_WS_MAC
-    Q_ENUMS(MenuWindowActionType);
-#endif
-
 public:
 
     /** Common UI: Dialog types. */
@@ -545,6 +530,7 @@ public:
         MenuType_Help        = RT_BIT(7),
         MenuType_All         = 0xFF
     };
+    Q_ENUM(MenuType);
 
     /** Menu "Application": Action types. */
     enum MenuApplicationActionType
@@ -562,6 +548,7 @@ public:
         MenuApplicationActionType_Close                = RT_BIT(5),
         MenuApplicationActionType_All                  = 0xFFFF
     };
+    Q_ENUM(MenuApplicationActionType);
 
     /** Menu "Help": Action types. */
     enum MenuHelpActionType
@@ -578,6 +565,7 @@ public:
 #endif
         MenuHelpActionType_All                  = 0xFFFF
     };
+    Q_ENUM(MenuHelpActionType);
 
     /** Runtime UI: Menu "Machine": Action types. */
     enum RuntimeMenuMachineActionType
@@ -598,6 +586,7 @@ public:
         RuntimeMenuMachineActionType_Nothing                       = RT_BIT(12),
         RuntimeMenuMachineActionType_All                           = 0xFFFF
     };
+    Q_ENUM(RuntimeMenuMachineActionType);
 
     /** Runtime UI: Menu "View": Action types. */
     enum RuntimeMenuViewActionType
@@ -629,6 +618,7 @@ public:
         RuntimeMenuViewActionType_Rescale              = RT_BIT(19),
         RuntimeMenuViewActionType_All                  = 0xFFFF
     };
+    Q_ENUM(RuntimeMenuViewActionType);
 
     /** Runtime UI: Menu "Input": Action types. */
     enum RuntimeMenuInputActionType
@@ -650,6 +640,7 @@ public:
         RuntimeMenuInputActionType_TypeHostKeyCombo   = RT_BIT(11),
         RuntimeMenuInputActionType_All                = 0xFFFF
     };
+    Q_ENUM(RuntimeMenuInputActionType);
 
     /** Runtime UI: Menu "Devices": Action types. */
     enum RuntimeMenuDevicesActionType
@@ -676,6 +667,7 @@ public:
         RuntimeMenuDevicesActionType_Nothing                   = RT_BIT(18),
         RuntimeMenuDevicesActionType_All                       = 0xFFFF
     };
+    Q_ENUM(RuntimeMenuDevicesActionType);
 
 #ifdef VBOX_WITH_DEBUGGER_GUI
     /** Runtime UI: Menu "Debugger": Action types. */
@@ -688,6 +680,7 @@ public:
         RuntimeMenuDebuggerActionType_GuestControlConsole  = RT_BIT(3),
         RuntimeMenuDebuggerActionType_All                  = 0xFFFF
     };
+    Q_ENUM(RuntimeMenuDebuggerActionType);
 #endif /* VBOX_WITH_DEBUGGER_GUI */
 
 #ifdef VBOX_WS_MAC
@@ -699,6 +692,7 @@ public:
         MenuWindowActionType_Switch   = RT_BIT(1),
         MenuWindowActionType_All      = 0xFFFF
     };
+    Q_ENUM(MenuWindowActionType);
 #endif /* VBOX_WS_MAC */
 
 

@@ -311,6 +311,9 @@ VBoxDxMt_LIBS    = \
 	$(VBOX_LLVM_PATH)/lib/libLLVMSupport$(VBOX_SUFF_LIB) \
 	$(VBOX_LLVM_PATH)/lib/libLLVMDemangle$(VBOX_SUFF_LIB) \
 	$(LIB_RUNTIME)
+VBoxDxMt_LIBS.darwin += \
+	z \
+	curses # Both for LLVMSupport.
 VBoxDxMt_LDFLAGS += \
 	-weak_framework CoreFoundation \
 	-weak_framework Metal \

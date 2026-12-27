@@ -37,10 +37,7 @@
             <p>15 (Sequoia) with Intel x86_64 processors</p>
           </li>
           <li>
-            <p>14 (Sonoma) with Intel x86_64 processors</p>
-          </li>
-          <li>
-            <p>13 (Ventura) with Intel x86_64 processors</p>
+            <p>14 (Sonoma), 14.5 or later, with Intel x86_64 processors</p>
           </li>
         </ul>
       </li>
@@ -55,10 +52,7 @@
             <p>15 (Sequoia) with Apple Silicon Arm processors</p>
           </li>
           <li>
-            <p>14 (Sonoma) with Apple Silicon Arm processors</p>
-          </li>
-          <li>
-            <p>13 (Ventura) with Apple Silicon Arm processors</p>
+            <p>14 (Sonoma), 14.5 or later, with Apple Silicon Arm processors</p>
           </li>
         </ul>
       </li>

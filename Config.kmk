@@ -2773,7 +2773,8 @@ ifeq ($(KBUILD_TARGET),darwin)
   else if1of ($(VBOX_GCC_TOOL), VBoxXcode62)
    VBOX_DEF_MACOSX_VERSION_MIN := 10.9#  Mavericks
   else
-   VBOX_DEF_MACOSX_VERSION_MIN := 11.0#  Big Sur
+   # Qt 6.12 needs 14.4 and DXMT needs 14.5.  kBuild has no 14.4 SDK definition.
+   VBOX_DEF_MACOSX_VERSION_MIN := 14.5#  Sonoma
   endif
  endif
  VBOX_DEF_MACOSX_VERSION_MIN_NO_DOT := $(subst .,,$(VBOX_DEF_MACOSX_VERSION_MIN))
@@ -3967,7 +3968,12 @@ VBOX_VCC_WCHAR_T_VARIANT = -Zc:wchar_t
 #
 ifdef VBOX_WITH_WARNINGS_AS_ERRORS
  if $(VBOX_GCC_VERSION_CXX) >= 40000
-  VBOX_GCC_WERR ?= -Werror
+  if "$(KBUILD_TARGET)" == "darwin" && "$(VBOX_GCC_TOOL)" != "GXX4MACHO" && "$(VBOX_GCC_TOOL)" != "GXX42MACHO"
+   # Several Apple APIs we still use were deprecated after macOS 11.  Keep the warnings visible, but not fatal.
+   VBOX_GCC_WERR ?= -Werror -Wno-error=deprecated-declarations
+  else
+   VBOX_GCC_WERR ?= -Werror
+  endif
  endif
  VBOX_VCC_WERR ?= -WX
  VBOX_VCC_LD_WERR ?= -WX
