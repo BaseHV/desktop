@@ -57,6 +57,12 @@
 #define BOOL PRBool
 #include <dlfcn.h>
 
+/* Older Qt headers declared QWaylandApplication on Unix without a feature switch. */
+#if QT_VERSION >= QT_VERSION_CHECK(6, 5, 0) && defined(RT_OS_LINUX) \
+    && (!defined(QT_FEATURE_wayland) || QT_FEATURE_wayland == 1)
+# define VBOX_GUI_WITH_QT_WAYLAND_NATIVE
+#endif
+
 bool NativeWindowSubsystem::hasXdgDesktopPortal()
 {
     return QDBusConnection::sessionBus().interface()->isServiceRegistered("org.freedesktop.portal.Desktop");
@@ -69,7 +75,7 @@ VBGHDISPLAYSERVERTYPE NativeWindowSubsystem::displayServerType()
     QNativeInterface::QX11Application *pX11App = qApp->nativeInterface<QNativeInterface::QX11Application>();
     if (pX11App)
         return VBGHDISPLAYSERVERTYPE_X11;
-#if QT_VERSION >= QT_VERSION_CHECK(6, 5, 0) && defined(RT_OS_LINUX)
+#ifdef VBOX_GUI_WITH_QT_WAYLAND_NATIVE
     QNativeInterface::QWaylandApplication *pWaylandApp = qApp->nativeInterface<QNativeInterface::QWaylandApplication>();
     if (pWaylandApp)
         return VBGHDISPLAYSERVERTYPE_PURE_WAYLAND;
@@ -100,7 +106,7 @@ bool NativeWindowSubsystem::X11IsCompositingManagerRunning()
 
 bool NativeWindowSubsystem::WaylandIsCompositingManagerRunning()
 {
-#if QT_VERSION >= QT_VERSION_CHECK(6, 5, 0) && defined(RT_OS_LINUX)
+#ifdef VBOX_GUI_WITH_QT_WAYLAND_NATIVE
     QNativeInterface::QWaylandApplication *pWaylandApp = qApp->nativeInterface<QNativeInterface::QWaylandApplication>();
     if (pWaylandApp)
     {
