@@ -89,4 +89,8 @@ and date, then start a new **Unreleased** section above it.
   without visible progress. ([#5](https://github.com/BaseHV/desktop/pull/5))
 - Added `CLAUDE.md`, which imports `AGENTS.md`.
   ([#6](https://github.com/BaseHV/desktop/pull/6))
+- Corrected the `VBoxManage modifymedium --compact` manual page: fixed the
+  VDI format name, listed ext4 as supported by `zerofree`, and noted that the
+  file system must be unmounted or read-only first.
+  ([#2](https://github.com/BaseHV/desktop/pull/2), [VirtualBox/virtualbox#996](https://github.com/VirtualBox/virtualbox/issues/996))
 - Started this changelog and the [contributors list](./CONTRIBUTORS.md).

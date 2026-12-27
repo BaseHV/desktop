@@ -31,6 +31,8 @@ BaseHV Desktop.
   uninstaller's MIME database permissions ([VirtualBox/virtualbox#1066](https://github.com/VirtualBox/virtualbox/issues/1066))
 - [@MarquisDeGris](https://github.com/MarquisDeGris): report of the missing
   Guest Additions Secure Boot hint ([VirtualBox/virtualbox#1072](https://github.com/VirtualBox/virtualbox/issues/1072))
+- [@scottpedia](https://github.com/scottpedia): report of the
+  `modifymedium --compact` manual errors ([VirtualBox/virtualbox#996](https://github.com/VirtualBox/virtualbox/issues/996))
 
 If your change builds on someone else's report or patch, credit them here in
 the same pull request.
