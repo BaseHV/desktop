@@ -43,7 +43,8 @@ python -u configure.py --ose --disable-hardening --with-kbuild-path="$PWD\kBuild
 $env:LINK = $previousLink
 $qt = $env:QT_ROOT_DIR.Replace('\','/')
 $opts = "KBUILD_TYPE=release TOOL_YASM_AS=yasm.exe TOOL_NASM_AS=nasm.exe VBOX_XSLTPROC=xsltproc.exe VBOX_BLD_PYTHON=python.exe VBOX_SVN_REV=$env:GITHUB_RUN_NUMBER VBOX_WITHOUT_HARDENING=1 VBOX_WITH_INSTALLER= VBOX_WITHOUT_ADDITIONS=1 VBOX_WITH_ADDITIONS_PACKING= VBOX_WITHOUT_ADDITIONS_ISO=1 VBOX_WITH_ORACLE_QT= VBOX_WITH_QTGUI=1 PATH_SDK_QT6=$qt PATH_TOOL_QT6=$qt VBOX_PATH_QT=$qt SDK_WINSDK10_VERSION=$ver SDK_WINSDK10_MAX_VERSION=$ver"
-cmd.exe /d /c "call env.bat && kmk -j4 $opts all"
+# Report independent compilation errors together. A failed build still stops packaging.
+cmd.exe /d /c "call env.bat && kmk -k -j4 $opts all"
 $bin = 'out\win.amd64\release\bin'
 foreach ($file in 'VirtualBox.exe', 'VBoxManage.exe') {
     if (!(Test-Path "$bin\$file")) { throw "Missing $file" }
