@@ -13,12 +13,25 @@ details out of public issues and pull requests.
 2. For a VirtualBox report, check both BaseHV/desktop and
    [VirtualBox/virtualbox](https://github.com/VirtualBox/virtualbox).
    Someone may already have a fix under review upstream.
-3. If someone is assigned, has said they are working on it, or has an open
-   PR covering it, offer to test their work or pick another issue. If the
-   work looks inactive, coordinate a handoff before taking over.
-4. On an available BaseHV issue, leave a short comment such as “I’m working
-   on this and will add a regression test.” Link your PR when ready.
-   If you stop, leave an update so someone else can take over.
+3. If someone is assigned, has a live claim, or has an open PR covering it,
+   offer to test their work or pick another issue. See
+   [how long claims last](#how-long-claims-last) before taking over.
+4. Before starting work on an available BaseHV issue, claim it with a short
+   comment such as “I’m working on this and will add a regression test.”
+   Link your PR when ready. If you stop, leave an update so someone else
+   can take over.
+
+### How long claims last
+
+- A claim is live for 7 days after the claim comment or the claimant's
+  latest visible progress: an update comment with news about the work, a
+  linked draft PR, or a commit pushed to a linked branch or PR.
+- An open PR keeps the claim live. If it looks inactive, ask the author on
+  the PR and wait 7 days for a reply before taking over.
+- After 7 days without progress or an open PR, the claim has expired.
+  Anyone may take over by posting a new claim that says so. If the issue
+  is still assigned, ask the assignee or a maintainer first.
+- Credit earlier work you build on and keep the authorship of its commits.
 
 ## Submit a change
 

@@ -14,8 +14,16 @@ fixes. Oracle's SVN workflow applies only to upstream submissions.
 
 Before taking an issue, follow [the claim checks](./CONTRIBUTING.md#before-you-start).
 Check assignments, comments, linked work and related PRs in the fork and
-any relevant upstream repository. Skip claimed or duplicate work. If you
-cannot verify ownership, flag the uncertainty and choose another issue.
+any relevant upstream repository. Skip duplicate work and issues with a
+live claim. If you cannot verify ownership, flag the uncertainty and
+choose another issue.
+
+Before starting work on an available BaseHV/desktop issue, post a short
+comment claiming it. Claims expire without visible progress; follow
+[how long claims last](./CONTRIBUTING.md#how-long-claims-last) to keep a
+claim live or take over an expired one. If you stop, post an update
+releasing the issue. Do not post claims on upstream issues unless the
+user asks.
 
 ## 2. Default Agent Workflow
 
@@ -345,11 +353,12 @@ manual or command documentation.
 ## 12. Contribution Workflow Notes
 
 Follow [CONTRIBUTING.md](./CONTRIBUTING.md). A request to implement a
-change authorizes creating a topic branch, committing the scoped changes,
-pushing that branch and opening a pull request against BaseHV/desktop main
-without separate approval for each step. Respect requests for local-only
-work, a draft, or a different target. A question or review alone does not
-authorize publishing changes.
+change authorizes claiming its BaseHV/desktop issue and posting progress
+or release updates there, creating a topic branch, committing the scoped
+changes, pushing that branch and opening a pull request against
+BaseHV/desktop main without separate approval for each step. Respect
+requests for local-only work, a draft, or a different target. A question
+or review alone does not authorize publishing changes.
 
 Check for competing work again before opening a PR. Link upstream reports
 with a fully qualified reference. Keep submissions in this fork unless
@@ -381,4 +390,4 @@ When proposing or completing a change, include:
 - [ ] Documented untested areas and manual validation steps
 - [ ] Updated manual/manpage/changelog docs for user-visible behavior changes
 - [ ] Ran `scm` to check files against basic linter
-- [ ] Checked claims and duplicates and kept changes on a topic branch
+- [ ] Checked claims and duplicates, claimed the BaseHV issue if there is one, and kept changes on a topic branch
