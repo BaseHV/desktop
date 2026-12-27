@@ -24,13 +24,14 @@ python3 configure.py --ose --with-xcode-path="$toolchain" --with-kbuild-path="$P
 source ./env.sh
 set -u
 # MACOSX110 is kBuild's deployment target. Compile against the installed SDK.
-kmk -j3 PATH_SDK_MACOSX110="$SDKROOT" VBOX_PATH_MACOSX_SDK="$SDKROOT" \
+mkdir -p out
+kmk -k -j3 PATH_SDK_MACOSX110="$SDKROOT" VBOX_PATH_MACOSX_SDK="$SDKROOT" \
     PATH_TOOL_VBoxXClangMacho="$toolchain/usr/bin" \
     TOOL_VBoxXClangMacho_AR="$ar_path" TOOL_VBoxXClangMacho_STRIP="$strip_path" \
     KBUILD_TYPE=release VBOX_SVN_REV="$GITHUB_RUN_NUMBER" VBOX_WITH_INSTALLER= \
     VBOX_WITHOUT_ADDITIONS=1 VBOX_WITH_ADDITIONS_PACKING= VBOX_WITHOUT_ADDITIONS_ISO=1 VBOX_WITH_ORACLE_QT= \
     VBOX_WITH_QTGUI=1 VBOX_PATH_QT="$QT_ROOT_DIR" VBOX_PATH_QT_FRAMEWORKS="$QT_ROOT_DIR/lib" \
-    PATH_SDK_QT6="$QT_ROOT_DIR" PATH_TOOL_QT6="$QT_ROOT_DIR" all
+    PATH_SDK_QT6="$QT_ROOT_DIR" PATH_TOOL_QT6="$QT_ROOT_DIR" all 2>&1 | tee out/macos-build.log
 app=out/darwin.arm64/release/dist/VirtualBox.app
 test -x "$app/Contents/MacOS/VirtualBox"
 test -x "$app/Contents/MacOS/VBoxManage"

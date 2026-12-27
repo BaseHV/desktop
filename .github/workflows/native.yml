@@ -4,7 +4,7 @@ name: Native desktop builds
 on:
   push:
     branches: ['**']
-    paths-ignore: ['**/*.md', '.coderabbit.yaml']
+    paths-ignore: ['**/*.md', '.coderabbit.yaml', '.github/ci/macos.sh', '.github/workflows/macos.yml']
   pull_request:
   workflow_dispatch:
 
@@ -36,38 +36,26 @@ jobs:
           ctest --test-dir out/openssl --output-on-failure
   native:
     concurrency:
-      group: native-${{ matrix.platform }}-${{ github.ref }}
+      group: native-windows-amd64-${{ github.ref }}
       cancel-in-progress: true
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - os: windows-2022
-            platform: windows-amd64
-            qt: win64_msvc2022_64
-          - os: macos-latest
-            platform: macos-arm64
-            qt: clang_64
-    name: ${{ matrix.platform }}
-    runs-on: ${{ matrix.os }}
+    name: windows-amd64
+    runs-on: windows-2022
     timeout-minutes: 240
     steps:
       - name: Allow long Windows checkout paths
-        if: runner.os == 'Windows'
         run: git config --global core.longpaths true
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           submodules: recursive
           persist-credentials: false
       - uses: ilammy/msvc-dev-cmd@0b201ec74fa43914dc39ae48a89fd1d8cb592756 # v1.13.0
-        if: runner.os == 'Windows'
         with:
           arch: x64
           sdk: 10.0.26100.0
       - uses: jurplel/install-qt-action@b344308e4483fc892e0d27b3cd1b173ebdd95f06 # v4.5.0
         with:
           version: '6.8.3'
-          arch: ${{ matrix.qt }}
+          arch: win64_msvc2022_64
           modules: 'qtscxml'
           cache: true
       - name: Build and test the native release checker
@@ -77,17 +65,13 @@ jobs:
           cmake --build out/release-check --config Release
           ctest --test-dir out/release-check -C Release --output-on-failure
       - name: Build Windows host
-        if: runner.os == 'Windows'
         shell: pwsh
         run: ./.github/ci/windows.ps1
-      - name: Build macOS host
-        if: runner.os == 'macOS'
-        run: bash .github/ci/macos.sh
       - name: Collect diagnostics
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
-          name: diagnostics-${{ matrix.platform }}
+          name: diagnostics-windows-amd64
           path: |
             configure.log
             AutoConfig.kmk
@@ -97,7 +81,7 @@ jobs:
       - name: Upload unsigned development build
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
-          name: ${{ matrix.platform }}
+          name: windows-amd64
           path: dist/
           if-no-files-found: error
           retention-days: 7

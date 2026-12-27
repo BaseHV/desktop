@@ -14,12 +14,13 @@ For local checks use `python3 -I configure.py selftest` and
 
 ## Experimental Windows and macOS builds
 
-Open [Native desktop builds](https://github.com/BaseHV/desktop/actions/workflows/native.yml)
+Open [Windows](https://github.com/BaseHV/desktop/actions/workflows/native.yml) or
+[macOS](https://github.com/BaseHV/desktop/actions/workflows/macos.yml)
 and select the run for your commit. Branch pushes with code changes and pull
 requests start independent Windows x64 and Apple silicon jobs. Each compiles
 the GitHub release checker tests with Qt 6.8.3 and runs them with CTest
-before building the desktop with kBuild. One platform can finish even if
-the other fails.
+before building the desktop with kBuild. If GitHub cancels a queued macOS job before assigning a runner,
+retry the macOS workflow independently of Windows.
 
 The independent Windows OpenSSL check uses CMake to run the bundled
 source's Configure script and NMake. It builds static libraries, links a

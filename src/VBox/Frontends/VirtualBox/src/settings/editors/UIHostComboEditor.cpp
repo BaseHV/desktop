@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2006-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 Novavirt Inc. and/or its affiliates.
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -147,19 +148,19 @@ QString UINativeHotKey::toString(int iKeyCode)
     {
         case shiftKey:
         case rightShiftKey:
-            strKeyName = strKeyName.arg(QChar(kShiftUnicode));
+            strKeyName = strKeyName.arg(QChar(static_cast<char16_t>(kShiftUnicode)));
             break;
         case optionKey:
         case rightOptionKey:
-            strKeyName = strKeyName.arg(QChar(kOptionUnicode));
+            strKeyName = strKeyName.arg(QChar(static_cast<char16_t>(kOptionUnicode)));
             break;
         case controlKey:
         case rightControlKey:
-            strKeyName = strKeyName.arg(QChar(kControlUnicode));
+            strKeyName = strKeyName.arg(QChar(static_cast<char16_t>(kControlUnicode)));
             break;
         case cmdKey:
         case kEventKeyModifierRightCmdKeyMask:
-            strKeyName = strKeyName.arg(QChar(kCommandUnicode));
+            strKeyName = strKeyName.arg(QChar(static_cast<char16_t>(kCommandUnicode)));
             break;
     }
 
