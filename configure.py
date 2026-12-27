@@ -705,6 +705,8 @@ def compileAndRun(sName, asIncPaths, asLibPaths, asIncFiles, asLibFiles, \
     fh.close();
 
     asCmd = [ sCompiler ];
+    if enmBuildTarget == BuildTarget.DARWIN and g_oEnv['VBOX_PATH_MACOSX_SDK']:
+        asCmd.extend([ '-isysroot', g_oEnv['VBOX_PATH_MACOSX_SDK'] ]);
     oProcEnv = EnvManager(oEnv.env if oEnv else g_oEnv.env);
     if g_fDebug:
         if enmBuildTarget == BuildTarget.WINDOWS:
@@ -1534,7 +1536,9 @@ class LibraryCheck(CheckBase):
         asHdrToSearch = [];
         if self.asHdrFiles:
             asHdrToSearch.extend(self.asHdrFiles);
-        if hasCPPHeader(self.asHdrFiles):
+        # Apple Clang selects libc++ via its SDK. Searching Homebrew recursively
+        # for iostream can accidentally inject a different compiler's headers.
+        if self.enmBuildTarget != BuildTarget.DARWIN and hasCPPHeader(self.asHdrFiles):
             asHdrToSearch.extend([ 'iostream' ]); # Non-library headers must come last.
 
         setHdrFound = {}; # Key = Header file, Value = Path to header file.
@@ -1769,7 +1773,12 @@ class LibraryCheck(CheckBase):
 
         # Check if we have our own pre-compiled Qt in tools first.
         sPathBase = self.getToolPath();
-        if sPathBase:
+        if  self.enmBuildTarget == BuildTarget.DARWIN and sPathBase \
+        and isFile(os.path.join(sPathBase, 'lib', 'QtCore.framework', 'QtCore')):
+            self.asLibFiles = [];
+            self.asCompilerArgs.extend([ '-F', os.path.join(sPathBase, 'lib') ]);
+            self.asLinkerArgs.extend([ '-framework', 'QtCore' ]);
+        elif sPathBase:
             self.asLibFiles = [ 'libQt6CoreVBox' ];
             g_oEnv.set('VBOX_WITH_ORACLE_QT', '1');
 
