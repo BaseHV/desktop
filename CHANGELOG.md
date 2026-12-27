@@ -63,6 +63,10 @@ and date, then start a new **Unreleased** section above it.
 - Fixed `configure.py` writing unquoted values to the generated shell
   environment on non-Windows hosts.
   ([#1](https://github.com/BaseHV/desktop/pull/1), [VirtualBox/virtualbox#750](https://github.com/VirtualBox/virtualbox/issues/750))
+- Fixed `configure.py` on Linux requiring Oracle's `VBox`-suffixed Qt
+  libraries when given a custom Qt 6 directory. It now also accepts a
+  standard Qt SDK.
+  ([#3](https://github.com/BaseHV/desktop/pull/3), [VirtualBox/virtualbox#923](https://github.com/VirtualBox/virtualbox/issues/923))
 - Updated `configure.py` to use the selected Xcode SDK and Qt frameworks on
   macOS. ([#1](https://github.com/BaseHV/desktop/pull/1))
 - Updated `configure.py` to detect Visual Studio 2022 v143 toolsets
