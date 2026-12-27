@@ -1,55 +1,45 @@
-# Contributing to this repository
+# Contributing to BaseHV Desktop
 
-We welcome your contributions! There are multiple ways to contribute.
+Use [Issues](https://github.com/BaseHV/desktop/issues) for bugs and
+[Discussions](https://github.com/BaseHV/desktop/discussions) for ideas.
+Report suspected vulnerabilities [privately](./SECURITY.md). Keep sensitive
+details out of public issues and pull requests.
 
-## Opening issues
+## Before you start
 
-For bugs or enhancement requests, please file a GitHub issue unless it's
-security related. When filing a bug remember that the better written the bug is,
-the more likely it is to be fixed. If you think you've found a security
-vulnerability, do not raise a GitHub issue and follow the instructions in our
-[security policy](./SECURITY.md).
+1. Check the issue's assignees, comments and linked pull requests. Search
+   open and closed PRs by issue number and keywords, including draft PRs.
+   Check recent changes on `main` and confirm the problem still exists.
+2. For a VirtualBox report, check both BaseHV/desktop and
+   [VirtualBox/virtualbox](https://github.com/VirtualBox/virtualbox).
+   Someone may already have a fix under review upstream.
+3. If someone is assigned, has said they are working on it, or has an open
+   PR covering it, offer to test their work or pick another issue. If the
+   work looks inactive, coordinate a handoff before taking over.
+4. On an available BaseHV issue, leave a short comment such as “I’m working
+   on this and will add a regression test.” Link your PR when ready.
+   If you stop, leave an update so someone else can take over.
 
-## Contributing code
+## Submit a change
 
-We welcome your code contributions. Before submitting code via a pull request,
-you will need to have signed the [Oracle Contributor Agreement][OCA] (OCA) and
-your commits need to include the following line using the name and e-mail
-address you used to sign the OCA:
+- Start a fresh branch from current `main` for each independent fix.
+  Use your fork if you lack write access. A name like `fix/123-qt-path`
+  makes the scope clear.
+- Keep the diff focused. Reproduce the problem, run the relevant checks
+  and add a regression test where practical. Update affected documentation.
+- Check for new claims or overlapping PRs once more. Open a pull request
+  against [BaseHV/desktop](https://github.com/BaseHV/desktop) `main`.
+  You can create a branch and submit a PR without prior maintainer approval.
+- Describe the problem, the change, what you tested and what remains
+  unverified. Link the BaseHV issue when available. Use a full link or
+  `VirtualBox/virtualbox#123` for an upstream report.
+- Push review fixes to the same branch. Leave merging to maintainers.
 
-```text
-Signed-off-by: Your Name <you@example.org>
-```
-
-This can be automatically added to pull requests by committing with `--sign-off`
-or `-s`, e.g.
-
-```text
-git commit --signoff
-```
-
-Only pull requests from committers that can be verified as having signed the OCA
-can be accepted.
-
-## Pull request process
-
-1. Ensure there is an issue created to track and discuss the fix or enhancement
-   you intend to submit.
-1. Fork this repository.
-1. Create a branch in your fork to implement the changes. We recommend using
-   the issue number as part of your branch name, e.g. `1234-fixes`.
-1. Ensure that any documentation is updated with the changes that are required
-   by your change.
-1. Ensure that any samples are updated if the base image has been changed.
-1. Submit the pull request. *Do not leave the pull request blank*. Explain exactly
-   what your changes are meant to do and provide simple steps on how to validate.
-   your changes. Ensure that you reference the issue you created as well.
-1. We will assign the pull request to 2-3 people for review before it is merged.
+These steps apply to people and coding agents. For a separate submission
+to Oracle, follow the [upstream contribution guide](https://github.com/VirtualBox/virtualbox/blob/main/CONTRIBUTING.md).
 
 ## Code of conduct
 
-Follow the [Golden Rule](https://en.wikipedia.org/wiki/Golden_Rule). If you'd
-like more specific guidelines, see the [Contributor Covenant Code of Conduct][COC].
-
-[OCA]: https://oca.opensource.oracle.com
-[COC]: https://www.contributor-covenant.org/version/1/4/code-of-conduct/
+Treat others with respect. See the
+[Contributor Covenant](https://www.contributor-covenant.org/version/1/4/code-of-conduct/)
+for examples.
