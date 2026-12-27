@@ -31,6 +31,8 @@ BaseHV Desktop.
   uninstaller's MIME database permissions ([VirtualBox/virtualbox#1066](https://github.com/VirtualBox/virtualbox/issues/1066))
 - [@MarquisDeGris](https://github.com/MarquisDeGris): report of the missing
   Guest Additions Secure Boot hint ([VirtualBox/virtualbox#1072](https://github.com/VirtualBox/virtualbox/issues/1072))
+- [@reevesjeremy](https://github.com/reevesjeremy): report of the unattended installation domain name error
+  ([VirtualBox/virtualbox#994](https://github.com/VirtualBox/virtualbox/issues/994))
 
 If your change builds on someone else's report or patch, credit them here in
 the same pull request.
