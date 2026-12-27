@@ -12,7 +12,7 @@ permissions:
   contents: read
 jobs:
   recover-diagnostics:
-    if: github.event_name == 'push' && github.event.before == 'ac1383c66b063761cddd8c2e4cdedff7d000fa5b' && github.repository == 'BaseHV/desktop'
+    if: github.event_name == 'push' && github.event.before == '92a8d67a5bed4467b82895abfa0231745a593be9' && github.repository == 'BaseHV/desktop'
     runs-on: ubuntu-24.04
     permissions:
       actions: read
@@ -24,7 +24,32 @@ jobs:
           gh api --allow-escape-sequences repos/BaseHV/desktop/actions/jobs/160893058845/logs > previous.log
           grep -Ei 'error [A-Z]+[0-9]+|warning C[0-9]+|not found|No rule to make|kmk: \*\*\*|No such file|cannot open|unresolved external|not recognized|Traceback|Error:' previous.log | cut -c30-360 > errors.txt || true
           wc -l errors.txt
-          sed -n '1,140p' errors.txt | LC_ALL=C tr -cd '\11\12\40-\176'
+          grep -Eio '(error|warning) [A-Z]+[0-9]+' errors.txt | sort | uniq -c
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: previous-compiler-errors
+          path: errors.txt
+          retention-days: 1
+  openssl-windows:
+    name: Windows OpenSSL CMake check
+    runs-on: windows-2022
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/ci/openssl
+            src/libs/openssl-3.5.10
+      - uses: ilammy/msvc-dev-cmd@0b201ec74fa43914dc39ae48a89fd1d8cb592756
+        with:
+          arch: x64
+      - name: Compile bundled OpenSSL and run the static link test
+        shell: cmd
+        run: |
+          cmake -S .github/ci/openssl -B out/openssl -G Ninja -DCMAKE_BUILD_TYPE=Release || exit /b 1
+          cmake --build out/openssl || exit /b 1
+          ctest --test-dir out/openssl --output-on-failure
   native:
     concurrency:
       group: native-${{ matrix.platform }}-${{ github.ref }}
