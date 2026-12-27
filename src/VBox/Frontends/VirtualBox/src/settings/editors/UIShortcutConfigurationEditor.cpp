@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2006-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 Novavirt Inc. and/or its affiliates.
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -831,7 +832,7 @@ QString UIShortcutConfigurationEditor::tabNameRuntime() const
 
 void UIShortcutConfigurationEditor::sltRetranslateUI()
 {
-    m_pTabWidget->setTabText(TableIndex_Manager, tr("&VirtualBox Manager"));
+    m_pTabWidget->setTabText(TableIndex_Manager, tr("&BaseHV Desktop Manager"));
     m_pTabWidget->setTabText(TableIndex_Runtime, tr("Virtual &Machine"));
     const QString strTableTip = tr("Configurable shortcuts");
     m_pTableManager->setWhatsThis(strTableTip);

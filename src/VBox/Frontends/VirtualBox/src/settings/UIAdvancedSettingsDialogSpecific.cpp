@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2006-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 Novavirt Inc. and/or its affiliates.
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -101,7 +102,7 @@ void UIAdvancedSettingsDialogGlobal::sltRetranslateUI()
     /* Input page: */
     m_pSelector->setItemText(GlobalSettingsPageType_Input, tr("Input"));
 
-#ifdef VBOX_GUI_WITH_NETWORK_MANAGER
+#if defined(VBOX_GUI_WITH_NETWORK_MANAGER) && defined(VBOX_WITH_UPDATE_AGENT)
     /* Update page: */
     m_pSelector->setItemText(GlobalSettingsPageType_Update, tr("Update"));
 #endif
@@ -180,7 +181,7 @@ void UIAdvancedSettingsDialogGlobal::save()
 
 QString UIAdvancedSettingsDialogGlobal::title() const
 {
-    return tr("VirtualBox - Preferences", "global preferences dialog name");
+    return tr("BaseHV Desktop - Preferences", "global preferences dialog name");
 }
 
 void UIAdvancedSettingsDialogGlobal::prepare()
@@ -222,7 +223,7 @@ void UIAdvancedSettingsDialogGlobal::prepare()
                     addPageHelpKeyword(iPageIndex, "tk_preferences" /* help keyword */);
                     break;
                 }
-#ifdef VBOX_GUI_WITH_NETWORK_MANAGER
+#if defined(VBOX_GUI_WITH_NETWORK_MANAGER) && defined(VBOX_WITH_UPDATE_AGENT)
                 /* Update page: */
                 case GlobalSettingsPageType_Update:
                 {
@@ -232,7 +233,7 @@ void UIAdvancedSettingsDialogGlobal::prepare()
                     addPageHelpKeyword(iPageIndex, "tk_preferences" /* help keyword */);
                     break;
                 }
-#endif /* VBOX_GUI_WITH_NETWORK_MANAGER */
+#endif /* VBOX_GUI_WITH_NETWORK_MANAGER && VBOX_WITH_UPDATE_AGENT */
                 /* Language page: */
                 case GlobalSettingsPageType_Language:
                 {

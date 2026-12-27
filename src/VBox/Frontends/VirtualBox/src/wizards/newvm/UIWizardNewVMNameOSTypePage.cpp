@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2006-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 Novavirt Inc. and/or its affiliates.
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -616,7 +617,7 @@ void UIWizardNewVMNameOSTypePage::updateInfoLabel()
     if (m_pNameAndSystemEditor->ISOImagePath().isEmpty())
         strMessage = UIWizardNewVM::tr("No ISO image is selected, the guest OS will need to be installed manually.");
     else if (pWizard->detectedOSTypeId().isEmpty())
-        strMessage = UIWizardNewVM::tr("VirtualBox can't install an OS from the selected ISO. OS cannot be determined, the guest OS will need to be installed manually.");
+        strMessage = UIWizardNewVM::tr("BaseHV Desktop can't install an OS from the selected ISO. OS cannot be determined, the guest OS will need to be installed manually.");
     else if (!pWizard->detectedOSTypeId().isEmpty())
     {
         QString strType = gpGlobalSession->guestOSTypeManager().getDescription(pWizard->detectedOSTypeId());
@@ -632,7 +633,7 @@ void UIWizardNewVMNameOSTypePage::updateInfoLabel()
         else
             strMessage = UIWizardNewVM::tr("Detected OS type: %1. %2")
                                            .arg(strType)
-                                           .arg(UIWizardNewVM::tr("VirtualBox will install the OS using an unattended installation when the VM is created. "
+                                           .arg(UIWizardNewVM::tr("BaseHV Desktop will install the OS using an unattended installation when the VM is created. "
                                                                   "Supply the required information in the following steps."));
     }
 

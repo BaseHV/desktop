@@ -1,0 +1,70 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+# Copyright (C) 2026 Novavirt Inc. and/or its affiliates.
+# SPDX-License-Identifier: GPL-3.0-only
+language: en-US
+tone_instructions: >-
+  Focus on regressions introduced by the diff. Explain the affected host or
+  guest, the triggering conditions and a concrete test. Avoid unrelated
+  upstream cleanup and speculative rewrites.
+
+reviews:
+  profile: assertive
+  request_changes_workflow: false
+  auto_approvals:
+    enabled: false
+  high_level_summary: true
+  review_status: true
+  poem: false
+  in_progress_fortune: false
+  auto_review:
+    enabled: true
+    drafts: false
+    auto_incremental_review: true
+    base_branches:
+      - '^develop$'
+      - '^release/.+$'
+  # Keep vendor patches, kBuild pins, translations and packaging in scope.
+  path_filters:
+    - '!out/**'
+    - '!dist/**'
+  path_instructions:
+    - path: 'src/VBox/{VMM,Devices,HostDrivers,Runtime,Storage}/**'
+      instructions: >-
+        Check bounds, integer conversions, lifetimes and locking when processing
+        guest-controlled data or disk images. Check host and guest isolation,
+        saved-state compatibility, and effects on other CPU architectures.
+        Identify a focused regression test where possible.
+    - path: 'src/VBox/{Main,Frontends/VBoxManage}/**'
+      instructions: >-
+        Check API and XIDL compatibility, CLI output used by scripts, and
+        round trips through existing VM and disk configuration formats.
+        Distinguish product branding from persisted identifiers.
+    - path: 'src/VBox/Frontends/VirtualBox/**'
+      instructions: >-
+        Check Qt object ownership, GUI thread responsiveness, translation
+        placeholders and resource aliases. For downloads and update checks,
+        verify the BaseHV release source, version and platform selection,
+        bounded requests, cancellation, failure handling and artifact integrity.
+        Flag silent fallback to upstream downloads.
+    - path: 'src/VBox/{Additions,Installer}/**'
+      instructions: >-
+        Check host versus guest packaging, matching driver and catalog versions,
+        signing expectations, upgrade and uninstall behavior, and conflicts with
+        installed VirtualBox components. Preserve third-party attribution.
+    - path: '**/*.kmk'
+      instructions: >-
+        Check kBuild variable scope and expansion, dependencies, clean and
+        incremental builds, and host versus target paths. Consult
+        doc/VBox-MakefileGuidelines.cpp.
+    - path: '.github/{workflows,ci}/**'
+      instructions: >-
+        Check pull request permissions, pinned actions, tag validation,
+        submodule and source archive completeness, checksums, and separation
+        of untrusted builds from release credentials. Confirm failed tests
+        prevent publication.
+    - path: '**/*.rs'
+      instructions: >-
+        For Rust changes, check unsafe invariants, error propagation and input
+        limits. At C or C++ boundaries verify ABI layout, ownership, allocator
+        pairing, lifetimes and panic handling. Require compatibility tests when
+        replacing an existing implementation.

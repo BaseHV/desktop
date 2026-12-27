@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2009-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 Novavirt Inc. and/or its affiliates.
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -478,7 +479,7 @@ void UIWizardImportAppPageSettings::sltRetranslateUI()
                                                                "on the items and disable others using the check boxes below."));
         else
             m_pLabelDescription->setText(UIWizardImportApp::tr("These are the virtual machines contained in the appliance "
-                                                               "and the suggested settings of the imported VirtualBox machines. "
+                                                               "and the suggested settings of the imported virtual machines. "
                                                                "You can change many of the properties shown by double-clicking "
                                                                "on the items and disable others using the check boxes below."));
     }

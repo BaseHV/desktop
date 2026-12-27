@@ -5,6 +5,7 @@
 
 #
 # Copyright (C) 2009-2026 Oracle and/or its affiliates.
+# Copyright (C) 2026 Novavirt Inc. and/or its affiliates.
 #
 # This file is part of VirtualBox base platform packages, as
 # available from https://www.virtualbox.org.
@@ -35,8 +36,8 @@ if [ -z "$ro_LOG_FILE" ]; then
 fi
 
 if [ -z "VBOX_NO_UNINSTALL_MESSAGE" ]; then
-    info "Uninstalling VirtualBox"
-    log "Uninstalling VirtualBox"
+    info "Uninstalling BaseHV Desktop"
+    log "Uninstalling BaseHV Desktop"
     log ""
 fi
 
@@ -55,8 +56,8 @@ fi
 
 # Remove previous installation
 if [ "$PREV_INSTALLATION" = "" ]; then
-    log "Unable to find a VirtualBox installation, giving up."
-    abort "Couldn't find a VirtualBox installation to uninstall."
+    log "Unable to find a BaseHV Desktop installation, giving up."
+    abort "Couldn't find a BaseHV Desktop installation to uninstall."
 fi
 
 # Do pre-removal common to all installer types, currently service script
@@ -158,10 +159,11 @@ rm -f "$CONFIG_DIR/$CONFIG" 2> /dev/null
 rm -f "$CONFIG_DIR/$CONFIG_FILES" 2> /dev/null
 rmdir "$CONFIG_DIR" 2> /dev/null
 
-update-mime-database /usr/share/mime >/dev/null 2>&1
+# The shared cache must be readable even when the caller uses umask 077.
+(umask 022 && update-mime-database /usr/share/mime) >/dev/null 2>&1
 
 if [ -z "$VBOX_NO_UNINSTALL_MESSAGE" ]; then
     [ -n "$INSTALL_REV" ] && INSTALL_REV=" r$INSTALL_REV"
-    info "VirtualBox $INSTALL_VER$INSTALL_REV has been removed successfully."
-    log "Successfully $INSTALL_VER$INSTALL_REV removed VirtualBox."
+    info "BaseHV Desktop $INSTALL_VER$INSTALL_REV has been removed successfully."
+    log "Successfully $INSTALL_VER$INSTALL_REV removed BaseHV Desktop."
 fi

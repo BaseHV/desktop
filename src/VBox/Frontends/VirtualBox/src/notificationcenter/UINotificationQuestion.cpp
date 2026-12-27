@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2021-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 Novavirt Inc. and/or its affiliates.
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -264,7 +265,7 @@ bool UINotificationQuestion::confirmSnapshotRemoval(const QString &strName)
     return createBlockingQuestion(
         QApplication::translate("UIMessageCenter", "Deleting snapshot?"),
         QApplication::translate("UIMessageCenter", "<p>Deleting the snapshot will cause the state information saved in it to be "
-                                                   "lost, and storage data spread over several image files that VirtualBox has "
+                                                   "lost, and storage data spread over several image files that BaseHV Desktop has "
                                                    "created together with the snapshot will be merged into one file. This can be "
                                                    "a lengthy process, and the information in the snapshot cannot be "
                                                    "recovered.</p></p>Are you sure you want to delete the selected snapshot "
@@ -456,7 +457,7 @@ bool UINotificationQuestion::confirmInstallExtensionPack(const QString &strPackN
     return createBlockingQuestion(
         QApplication::translate("UIMessageCenter", "Install extension pack?"),
         QApplication::translate("UIMessageCenter", "<p>You are about to install a VirtualBox extension pack. Extension packs "
-                                                   "complement the functionality of VirtualBox and can contain system level "
+                                                   "complement the functionality of BaseHV Desktop and can contain system level "
                                                    "software that could be potentially harmful to your system. Please review "
                                                    "the description below and only proceed if you have obtained the extension "
                                                    "pack from a trusted source.</p>"
@@ -483,7 +484,7 @@ bool UINotificationQuestion::confirmReplaceExtensionPack(const QString &strPackN
     const QString strTitle =
         QApplication::translate("UIMessageCenter", "Replace extension pack?");
     const QString strBelehrung =
-        QApplication::translate("UIMessageCenter", "Extension packs complement the functionality of VirtualBox and can contain "
+        QApplication::translate("UIMessageCenter", "Extension packs complement the functionality of BaseHV Desktop and can contain "
                                                    "system level software that could be potentially harmful to your system. "
                                                    "Please review the description below and only proceed if you have obtained "
                                                    "the extension pack from a trusted source.");
@@ -899,7 +900,7 @@ bool UINotificationQuestion::confirmCloudProfilesImport(QWidget *pParent)
     return createBlockingQuestion(
         QApplication::translate("UIMessageCenter", "Import cloud profiles?"),
         QApplication::translate("UIMessageCenter", "<p>Do you want to import cloud profiles from external files?</p>"
-                                                   "<p>VirtualBox cloud profiles will be overwritten and their data will be "
+                                                   "<p>BaseHV Desktop cloud profiles will be overwritten and their data will be "
                                                    "lost.</p>"),
         QStringList() << QString() /* cancel button text */
                       << QApplication::translate("UIMessageCenter", "Import", "profiles") /* ok button text */,
@@ -1088,15 +1089,15 @@ bool UINotificationQuestion::warnAboutGuruMeditation(const QString &strLogFolder
         QApplication::translate("UIMessageCenter", "<p>A critical error has occurred while running the virtual "
                                                    "machine and the machine execution has been stopped.</p>"
                                                    ""
-                                                   "<p>For help, please see the Community section on "
-                                                   "<a href=https://www.virtualbox.org>https://www.virtualbox.org</a> "
-                                                   "or your support contract. Please provide the contents of the "
+                                                   "<p>For help, visit the "
+                                                   "<a href=https://github.com/BaseHV/desktop>BaseHV Desktop project</a>. "
+                                                   "Remove private information before sharing the "
                                                    "log file <tt>VBox.log</tt> and the image file <tt>VBox.png</tt>, "
                                                    "which you can find in the <nobr><b>%1</b></nobr> directory, "
                                                    "as well as a description of what you were doing when this error happened. "
                                                    ""
                                                    "Note that you can also access the above files by selecting <b>Show Log</b> "
-                                                   "from the <b>Machine</b> menu of the main VirtualBox window.</p>"
+                                                   "from the <b>Machine</b> menu of the main BaseHV Desktop window.</p>"
                                                    ""
                                                    "<p>Press <b>OK</b> if you want to power off the machine "
                                                    "or press <b>Ignore</b> if you want to leave it as is for debugging. "

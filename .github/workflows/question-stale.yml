@@ -12,7 +12,7 @@ jobs:
       issues: write
     steps:
       - name: Mark and close stale issues
-        uses: actions/stale@v9
+        uses: actions/stale@1e223db275d687790206a7acac4d1a11bd6fe629 # v10
         with:
           days-before-stale: 42
           days-before-close: 28
@@ -23,6 +23,6 @@ jobs:
           labels-to-remove-when-stale: 'answered'
           stale-issue-label: 'stale'
           stale-issue-message: |
-            Hi there — it looks like a member of the VirtualBox team requested additional information, but we haven’t received a response yet. Please update this issue within the next four weeks. After that, it may be automatically closed. If you need additional clarification or time, please let us know!
+            Hi there — it looks like a member of the BaseHV Desktop team requested additional information, but we haven’t received a response yet. Please update this issue within the next four weeks. After that, it may be automatically closed. If you need additional clarification or time, please let us know!
           close-issue-message: |
             Hi! We’re going to close this issue for now since it’s labeled question and hasn’t had any activity for at least ten weeks. If you still need help, please feel free to reopen this issue or start a new one. We’ll be happy to take another look.

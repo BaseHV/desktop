@@ -1,91 +1,57 @@
-# Oracle VirtualBox
+<img src="src/VBox/Artwork/BaseHV/icon.svg" alt="" width="80" height="80">
 
-VirtualBox is a general-purpose full virtualization software for x86_64
-hardware (with version 7.1 additionally for macOS/Arm), targeted at laptop,
-desktop, server and embedded use.
+# BaseHV Desktop
 
-It features a very user friendly graphical user interface and is available for
-many popular operating systems (Linux, Windows, macOS and Solaris). Flexible
-networking setup and interactive performance are the strong points.
+[Project roadmap](ROADMAP.md) · [Build and test instructions](.github/ci/README.md) · [Releases](https://github.com/BaseHV/desktop/releases)
 
-Anyone with the need to run multiple operating systems simultaneously with some
-basic knowledge about PCs and operating system installation can use it to
-reduce effort with a large number of tasks including software testing.
+BaseHV Desktop is an open-source desktop virtualization project from
+Novavirt, forked from
+[Oracle VirtualBox](https://github.com/VirtualBox/virtualbox).
+Visit [basehv.com](https://basehv.com) for more about BaseHV.
 
-## Getting started
+This fork is in early development. Some commands, file names and interface
+labels still use VirtualBox names. Oracle does not maintain this fork.
 
-VirtualBox is a complex product with multiple dependencies, some of them
-specific to the operating system on which you want to run it.
+## Building from source
 
-The basics for building VirtualBox are described on the [build
-instructions](https://www.virtualbox.org/wiki/Build_instructions) page.
+See the [CI guide](.github/ci/README.md) for Linux builds and experimental
+Windows x64 and Apple silicon jobs.
 
-## Documentation
-
-The [VirtualBox User
-Guide](https://docs.oracle.com/en/virtualization/virtualbox/index.html)
-contains all information relevant for users, including the product features and
-their configuration.
-
-For developers it is recommended to start with the [technical
-documentation](https://www.virtualbox.org/wiki/Technical_documentation) which
-contains links to a broad collection of pages related to development, covering
-many aspects of the project and its features.
-
-## Examples
-
-Tutorials on how to install and use Oracle VirtualBox are available at
-[Learn to Install Oracle VirtualBox and Run Virtual Machines](https://blogs.oracle.com/linux/post/learn-to-install-oracle-virtualbox-and-run-virtual-machines)
-and [Use Oracle VirtualBox on Oracle Linux](https://docs.oracle.com/en/learn/ol-vbox/index.html).
-
-## Help
-
-Oracle customers with a support contract covering Oracle VirtualBox should
-reach out to [Oracle Support](https://www.oracle.com/support/).
-
-Everyone can use the [VirtualBox Forums](https://forums.virtualbox.org/)
-for questions about the product or discussing its functionality. Open an [issue](https://github.com/VirtualBox/virtualbox/issues)
-for bug reports or request for enhancements. Report a security vulnerability
-according to the [Reporting Vulnerabilities Guide](https://www.oracle.com/corporate/security-practices/assurance/vulnerability/reporting.html).
+Start with the upstream [build instructions](https://www.virtualbox.org/wiki/Build_instructions)
+for your host platform. The [VirtualBox user guide](https://docs.oracle.com/en/virtualization/virtualbox/index.html)
+describes the upstream software and may differ from this fork.
 
 ## Contributing
 
-This project welcomes contributions from the community. Before submitting a
-pull request, please [review our contribution guide](./CONTRIBUTING.md)
+Send changes for BaseHV Desktop to [BaseHV/desktop](https://github.com/BaseHV/desktop).
+The [contribution guide](./CONTRIBUTING.md) describes upstream procedures.
+For suspected vulnerabilities, follow the [BaseHV Desktop security policy](./SECURITY.md)
+and [report privately](https://github.com/BaseHV/desktop/security/advisories/new).
 
-## Security
+## Releases
 
-Please consult the [security guide](./SECURITY.md) for our responsible security vulnerability disclosure process.
+Choose **Check for Updates** to query the latest stable release of
+[BaseHV Desktop on GitHub](https://github.com/BaseHV/desktop/releases).
+This sends a request to api.github.com only when you ask. Release builds
+compare their BaseHV tag with the stable version. Development snapshots
+show the latest stable version without claiming that an upgrade is needed.
+Select **View Releases** to open GitHub in your browser. The checker does
+not download or install updates. The upstream installer identifiers,
+driver names and VM file associations are still shared with VirtualBox.
+Avoid installing both products on the same host.
 
-## License
+## License and copyright
 
-The correct copyright notice format for both documentation and software is
+BaseHV Desktop retains the upstream [GPLv3 license and clarifications](./COPYING).
+Individual components may have their own terms. Keep existing copyright
+notices, license text and SPDX identifiers intact.
 
-    Copyright (C) [year-]year Oracle and/or its affiliates.
+Use this notice for original Novavirt work, replacing the year placeholder
+with the first year of publication or the range through the latest revision.
 
-    This file is part of VirtualBox base platform packages, as
-    available from https://www.virtualbox.org.
+    Copyright (C) [year-]year Novavirt Inc. and/or its affiliates.
 
-    This program is free software; you can redistribute it and/or
-    modify it under the terms of the GNU General Public License
-    as published by the Free Software Foundation, in version 3 of the
-    License.
+For example, a modified upstream file may contain both notices.
 
-    This program is distributed in the hope that it will be useful, but
-    WITHOUT ANY WARRANTY; without even the implied warranty of
-    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
-    General Public License for more details.
-
-    You should have received a copy of the GNU General Public License
-    along with this program; if not, see <https://www.gnu.org/licenses>.
-
-You must include the year the content was first released (on any platform) and
-the most recent year in which it was revised:
-
-    Copyright (C) 2025 Oracle and/or its affiliates.
-
-Released under the GNU General Public License v3.0 as shown at
-[COPYING](./COPYING) which contains clarifications regarding allowed licenses
-for other code using parts of the project which are covered by multiple
-licenses.
-
+    Copyright (C) 2006-2026 Oracle and/or its affiliates.
+    Copyright (C) 2026 Novavirt Inc. and/or its affiliates.

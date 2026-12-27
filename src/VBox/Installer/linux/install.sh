@@ -5,6 +5,7 @@
 
 #
 # Copyright (C) 2007-2026 Oracle and/or its affiliates.
+# Copyright (C) 2026 Novavirt Inc. and/or its affiliates.
 #
 # This file is part of VirtualBox base platform packages, as
 # available from https://www.virtualbox.org.
@@ -140,7 +141,7 @@ check_previous() {
 # Main script                                                                #
 ##############################################################################
 
-info "VirtualBox Version $VERSION r$SVNREV ($BUILD) installer"
+info "BaseHV Desktop Version $VERSION r$SVNREV ($BUILD) installer"
 
 
 # Make sure that we were invoked as root...
@@ -149,7 +150,7 @@ check_root
 # Set up logging before anything else
 create_log $LOG
 
-log "VirtualBox $VERSION r$SVNREV installer, built $BUILD."
+log "BaseHV Desktop $VERSION r$SVNREV installer, built $BUILD."
 log ""
 log "Testing system setup..."
 
@@ -222,10 +223,9 @@ if [ "$ACTION" = "install" ]; then
     if ! check_previous $INSTALL_DIR && test -z "$FORCE_UPGRADE"
     then
         info
-        info "You appear to have a version of VirtualBox on your system which was installed"
-        info "from a different source or using a different type of installer (or a damaged"
-        info "installation of VirtualBox).  We strongly recommend that you remove it before"
-        info "installing this version of VirtualBox."
+        info "An existing BaseHV Desktop or VirtualBox installation was detected."
+        info "It may be damaged or managed by a different installer."
+        info "We recommend removing it before installing BaseHV Desktop."
         info
         info "Do you wish to continue anyway? [yes or no]"
         read reply dummy
@@ -246,8 +246,8 @@ if [ "$ACTION" = "install" ]; then
 
     if [ -n "$PREV_INSTALLATION" ]; then
         [ -n "$INSTALL_REV" ] && INSTALL_REV=" r$INSTALL_REV"
-        info "Removing previous installation of VirtualBox $INSTALL_VER$INSTALL_REV from $PREV_INSTALLATION"
-        log "Removing previous installation of VirtualBox $INSTALL_VER$INSTALL_REV from $PREV_INSTALLATION"
+        info "Removing previous installation $INSTALL_VER$INSTALL_REV from $PREV_INSTALLATION"
+        log "Removing previous installation $INSTALL_VER$INSTALL_REV from $PREV_INSTALLATION"
         log ""
 
         VBOX_NO_UNINSTALL_MESSAGE=1
@@ -258,8 +258,8 @@ if [ "$ACTION" = "install" ]; then
     mkdir -p -m 755 $CONFIG_DIR
     touch $CONFIG_DIR/$CONFIG
 
-    info "Installing VirtualBox to $INSTALLATION_DIR"
-    log "Installing VirtualBox to $INSTALLATION_DIR"
+    info "Installing BaseHV Desktop to $INSTALLATION_DIR"
+    log "Installing BaseHV Desktop to $INSTALLATION_DIR"
     log ""
 
     # Verify the archive
@@ -270,7 +270,7 @@ if [ "$ACTION" = "install" ]; then
         rm -f $CONFIG_DIR/$CONFIG 2> /dev/null
         rm -f $CONFIG_DIR/$CONFIG_FILES 2> /dev/null
         log 'Error running "bzip2 -d -c VirtualBox.tar.bz2" or "tar -tf VirtualBox.tar".'
-        abort "Error installing VirtualBox.  Installation aborted"
+        abort "Error installing BaseHV Desktop.  Installation aborted"
     fi
 
     # Create installation directory and install
@@ -282,7 +282,7 @@ if [ "$ACTION" = "install" ]; then
         rmdir $INSTALLATION_DIR 2> /dev/null
         rm -f $CONFIG_DIR/$CONFIG 2> /dev/null
         log 'Error running "tar -xf VirtualBox.tar -C '"$INSTALLATION_DIR"'".'
-        abort "Error installing VirtualBox.  Installation aborted"
+        abort "Error installing BaseHV Desktop.  Installation aborted"
     fi
 
     cp uninstall.sh $INSTALLATION_DIR
@@ -437,14 +437,14 @@ if [ "$ACTION" = "install" ]; then
     "${INSTALLATION_DIR}/postinst-common.sh" ${START_SERVICES} >> "${LOG}"
 
     info ""
-    info "VirtualBox has been installed successfully."
+    info "BaseHV Desktop has been installed successfully."
     info ""
-    info "You will find useful information about using VirtualBox in the user manual"
+    info "You will find useful information about using BaseHV Desktop in the user manual"
     info "  $INSTALLATION_DIR/UserManual.pdf"
     info "and in the user FAQ"
     info "  http://www.virtualbox.org/wiki/User_FAQ"
     info ""
-    info "We hope that you enjoy using VirtualBox."
+    info "We hope that you enjoy using BaseHV Desktop."
     info ""
 
     # And do a final test as to whether the kernel modules were properly created

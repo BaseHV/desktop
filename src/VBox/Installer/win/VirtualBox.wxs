@@ -3,6 +3,7 @@
 -->
 <!--
     Copyright (C) 2014-2026 Oracle and/or its affiliates.
+    Copyright (C) 2026 Novavirt Inc. and/or its affiliates.
 
     This file is part of VirtualBox base platform packages, as
     available from https://www.virtualbox.org.
@@ -62,8 +63,8 @@
     <!-- @todo indentation is wrong here and it goes on to about line 525. -->
     <!-- Global properties -->
     <Property Id="ARPPRODUCTICON" Value="IconVirtualBox" />
-    <Property Id="ARPURLINFOABOUT" Value="http://www.virtualbox.org" />
-    <Property Id="ARPURLUPDATEINFO" Value="http://www.virtualbox.org" />
+    <Property Id="ARPURLINFOABOUT" Value="https://basehv.com" />
+    <Property Id="ARPURLUPDATEINFO" Value="https://github.com/BaseHV/desktop/releases" />
 
     <Property Id="NETWORKTYPE" Value="NDIS6" Secure="yes" />
 
@@ -251,7 +252,7 @@
     <!-- Note: Feature IDs *must not* be renamed to use any prefixes or such,
                otherwise this will break manual selection using the ADDLOCAL= syntax
                when using the command line / scripts (see VBox manual). -->
-    <Feature Id="VBoxApplication" Title="VirtualBox Application" Level="1" Description="!(loc.VB_App)" ConfigurableDirectory="INSTALLDIR" TypicalDefault="install" Display="expand" AllowAdvertise="no" AllowAbsent="no">
+    <Feature Id="VBoxApplication" Title="$(env.VBOX_PRODUCT) Application" Level="1" Description="!(loc.VB_App)" ConfigurableDirectory="INSTALLDIR" TypicalDefault="install" Display="expand" AllowAdvertise="no" AllowAbsent="no">
 
 <?if $(env.VBOX_WITH_QTGUI) = "yes" ?>
         <!-- Components which are handled only by this installer itself -->
@@ -319,7 +320,7 @@
 <?endif?>
 
 <?if $(env.VBOX_WITH_USB) = "yes" ?>
-        <Feature Id="VBoxUSB" Title="VirtualBox USB Support" Level="1" Description="!(loc.VB_USBDriver)" ConfigurableDirectory="INSTALLDIR" TypicalDefault="install" Display="expand" AllowAdvertise="no">
+        <Feature Id="VBoxUSB" Title="$(env.VBOX_PRODUCT) USB Support" Level="1" Description="!(loc.VB_USBDriver)" ConfigurableDirectory="INSTALLDIR" TypicalDefault="install" Display="expand" AllowAdvertise="no">
     <?if $(env.VBOX_WITH_MSM_INSTALL) = "yes" ?>
             <MergeRef Id="msm_VBoxUSB" />
     <?else?>
@@ -336,8 +337,8 @@
 <?endif?>
 
 <?if $(env.VBOX_WITH_NETFLT) = "yes" ?>
-        <Feature Id="VBoxNetwork" Title="VirtualBox Networking" Level="1" Description="!(loc.VB_Network)" ConfigurableDirectory="INSTALLDIR" TypicalDefault="install" Display="expand" AllowAdvertise="no">
-            <Feature Id="VBoxNetworkFlt" Title="VirtualBox Bridged Networking" Level="1" Description="!(loc.VB_NetLwfDriver)" ConfigurableDirectory="INSTALLDIR" TypicalDefault="install" Display="expand" AllowAdvertise="no">
+        <Feature Id="VBoxNetwork" Title="$(env.VBOX_PRODUCT) Networking" Level="1" Description="!(loc.VB_Network)" ConfigurableDirectory="INSTALLDIR" TypicalDefault="install" Display="expand" AllowAdvertise="no">
+            <Feature Id="VBoxNetworkFlt" Title="$(env.VBOX_PRODUCT) Bridged Networking" Level="1" Description="!(loc.VB_NetLwfDriver)" ConfigurableDirectory="INSTALLDIR" TypicalDefault="install" Display="expand" AllowAdvertise="no">
     <?if $(env.VBOX_WITH_MSM_INSTALL) = "yes" ?>
                 <MergeRef Id="msm_VBoxNetworkLwf" />
     <?else?>
@@ -347,7 +348,7 @@
                 <ComponentRef Id="cp_NetLwfDriver" />
     <?endif?>
             </Feature>
-            <Feature Id="VBoxNetworkAdp" Title="VirtualBox Host-Only Networking" Level="1" Description="!(loc.VB_NetAdp6Driver)" ConfigurableDirectory="INSTALLDIR" TypicalDefault="install" Display="expand" AllowAdvertise="no">
+            <Feature Id="VBoxNetworkAdp" Title="$(env.VBOX_PRODUCT) Host-Only Networking" Level="1" Description="!(loc.VB_NetAdp6Driver)" ConfigurableDirectory="INSTALLDIR" TypicalDefault="install" Display="expand" AllowAdvertise="no">
     <?if $(env.VBOX_WITH_MSM_INSTALL) = "yes" ?>
                 <MergeRef Id="msm_VBoxNetworkAdp6" />
     <?else?>
@@ -361,7 +362,7 @@
 <?endif?>
 
 <?if $(env.VBOX_WITH_PYTHON) = "yes" ?>
-        <Feature Id="VBoxPython" Title="VirtualBox Python Support" Level="1" Description="!(loc.VB_Python)" ConfigurableDirectory="INSTALLDIR" TypicalDefault="install" Display="expand" AllowAdvertise="no">
+        <Feature Id="VBoxPython" Title="$(env.VBOX_PRODUCT) Python Support" Level="1" Description="!(loc.VB_Python)" ConfigurableDirectory="INSTALLDIR" TypicalDefault="install" Display="expand" AllowAdvertise="no">
     <?if $(env.VBOX_WITH_MSM_INSTALL) = "yes" ?>
                 <MergeRef Id="msm_VBoxPython" />
     <?else?>

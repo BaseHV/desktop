@@ -5,6 +5,7 @@
 
 #
 # Copyright (C) 2006-2026 Oracle and/or its affiliates.
+# Copyright (C) 2026 Novavirt Inc. and/or its affiliates.
 #
 # This file is part of VirtualBox base platform packages, as
 # available from https://www.virtualbox.org.
@@ -69,7 +70,7 @@ ifdef VBOX_WITH_HARDENING
  VirtualBoxHardenedVM_DEFS += $(if $(VBOX_WITH_DRIVERLESS_NEM_FALLBACK),VBOX_WITH_DRIVERLESS_NEM_FALLBACK,)
  VirtualBoxHardenedVM_SOURCES = src/hardenedmain.cpp
  VirtualBoxHardenedVM_LDFLAGS.win = /SUBSYSTEM:$(if-expr "$(KBUILD_TYPE)" != "release",console,windows)
- $(call VBOX_SET_VER_INFO_EXE,VirtualBoxHardenedVM,VirtualBox Virtual Machine,$(VBOX_WINDOWS_ICON_FILE))
+ $(call VBOX_SET_VER_INFO_EXE,VirtualBoxHardenedVM,$(VBOX_PRODUCT) Virtual Machine,$(VBOX_WINDOWS_ICON_FILE))
 endif
 
 
@@ -90,12 +91,8 @@ IMAGES         :=
 
 
 #
-# Perform initial new version check on startup.
-# If this setting is disabled the user can still check using the menu.
-#
-ifndef VBOX_OSE
- VBOX_WITH_UPDATE_REQUEST := 1
-endif
+# The fork publishes releases on GitHub. Do not schedule upstream checks.
+VBOX_WITH_UPDATE_REQUEST :=
 
 
 #
@@ -1069,8 +1066,7 @@ UICommon_QT_MOCSRCS = \
 
 ifdef VBOX_GUI_WITH_NETWORK_MANAGER
  UICommon_QT_MOCSRCS += \
- 	src/networking/UINetworkReply.cpp \
- 	src/networking/UIUpdateManager.cpp
+ 	src/networking/UINetworkReply.cpp
 endif
 
 ifdef VBOX_WITH_XPCOM
@@ -1223,7 +1219,7 @@ endif
 VirtualBox_SOURCES.win += \
 	src/platform/win/UIDesktopServices_win.cpp
 
-$(call VBOX_SET_VER_INFO_EXE,VirtualBox,VirtualBox Manager,$(VBOX_WINDOWS_ICON_FILE),VirtualBoxGUI)
+$(call VBOX_SET_VER_INFO_EXE,VirtualBox,$(VBOX_PRODUCT) Manager,$(VBOX_WINDOWS_ICON_FILE),VirtualBoxGUI)
 
 
 #
@@ -1305,7 +1301,7 @@ endif
 ifdef VBOX_WITH_HARDENING
  $(call VBOX_SET_VER_INFO_DLL,VirtualBoxVM,VirtualBox Virtual Machine (dll),$(VBOX_WINDOWS_ICON_FILE))
 else
- $(call VBOX_SET_VER_INFO_EXE,VirtualBoxVM,VirtualBox Virtual Machine,$(VBOX_WINDOWS_ICON_FILE))
+ $(call VBOX_SET_VER_INFO_EXE,VirtualBoxVM,$(VBOX_PRODUCT) Virtual Machine,$(VBOX_WINDOWS_ICON_FILE))
 endif
 
 
@@ -1646,7 +1642,10 @@ VirtualBoxVM_QT_MODULES.win += EntryPoint
 # The Qt modules we're using.
 # (The include directory and lib/framework for each module will be added by the Qt unit.)
 #
-UICommon_QT_MODULES = Core Gui Widgets Help StateMachine
+UICommon_QT_MODULES = Core Gui Widgets Help StateMachine Network
+ifdef BASEHV_RELEASE_TAG
+ UICommon_DEFS += BASEHV_RELEASE_TAG=$(BASEHV_RELEASE_TAG)
+endif
 ifdef VBOX_WITH_SCREENSAVER_CONTROL
  UICommon_QT_MODULES.linux    += DBus
  UICommon_QT_MODULES.linux    += Xml

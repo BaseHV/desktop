@@ -38,6 +38,7 @@ exit 1
 
 __copyright__ = \
 """
+Copyright (C) 2026 Novavirt Inc. and/or its affiliates.
 Copyright (C) 2025-2026 Oracle and/or its affiliates.
 
 This file is part of VirtualBox base platform packages, as
@@ -704,6 +705,8 @@ def compileAndRun(sName, asIncPaths, asLibPaths, asIncFiles, asLibFiles, \
     fh.close();
 
     asCmd = [ sCompiler ];
+    if enmBuildTarget == BuildTarget.DARWIN and g_oEnv['VBOX_PATH_MACOSX_SDK']:
+        asCmd.extend([ '-isysroot', g_oEnv['VBOX_PATH_MACOSX_SDK'] ]);
     oProcEnv = EnvManager(oEnv.env if oEnv else g_oEnv.env);
     if g_fDebug:
         if enmBuildTarget == BuildTarget.WINDOWS:
@@ -1533,7 +1536,9 @@ class LibraryCheck(CheckBase):
         asHdrToSearch = [];
         if self.asHdrFiles:
             asHdrToSearch.extend(self.asHdrFiles);
-        if hasCPPHeader(self.asHdrFiles):
+        # Apple Clang selects libc++ via its SDK. Searching Homebrew recursively
+        # for iostream can accidentally inject a different compiler's headers.
+        if self.enmBuildTarget != BuildTarget.DARWIN and hasCPPHeader(self.asHdrFiles):
             asHdrToSearch.extend([ 'iostream' ]); # Non-library headers must come last.
 
         setHdrFound = {}; # Key = Header file, Value = Path to header file.
@@ -1768,7 +1773,12 @@ class LibraryCheck(CheckBase):
 
         # Check if we have our own pre-compiled Qt in tools first.
         sPathBase = self.getToolPath();
-        if sPathBase:
+        if  self.enmBuildTarget == BuildTarget.DARWIN and sPathBase \
+        and isFile(os.path.join(sPathBase, 'lib', 'QtCore.framework', 'QtCore')):
+            self.asLibFiles = [];
+            self.asCompilerArgs.extend([ '-F', os.path.join(sPathBase, 'lib') ]);
+            self.asLinkerArgs.extend([ '-framework', 'QtCore' ]);
+        elif sPathBase:
             self.asLibFiles = [ 'libQt6CoreVBox' ];
             g_oEnv.set('VBOX_WITH_ORACLE_QT', '1');
 
@@ -2394,7 +2404,7 @@ class ToolCheck(CheckBase):
                 "14.0x": ( "VCC140", "Visual Studio 2015"),
                 "14.1x": ( "VCC141", "Visual Studio 2017"),
                 "14.2x": ( "VCC142", "Visual Studio 2019"),
-                "14.3x": ( "VCC143", "Visual Studio 2022")
+                "14.3x-14.4x": ( "VCC143", "Visual Studio 2022")
             };
 
             sVCPPVer    = '.'.join(sVCPPVer.split('.')[:2]); # Strip build #.
@@ -3224,12 +3234,12 @@ class EnvFileWriter(EnvMgrWriter):
                 sValStr = ' '.join(map(str, oVal));
             else:
                 sValStr = str(oVal);
-            super().write_raw(f"{self.sKeyword} {sKey}={sValStr}");
-            return;
+        else:
+            sValStr = str(oVal if oVal else self.oEnvMgr[sKey]);
 
-        if  sKey in self.oEnvMgr.env \
-        and sKey is not None:
-            super().write_raw(f"{self.sKeyword} {sKey}={oVal if oVal else self.oEnvMgr[sKey]}");
+        if self.enmBuildTarget != BuildTarget.WINDOWS:
+            sValStr = shlex.quote(sValStr);
+        super().write_raw(f"{self.sKeyword} {sKey}={sValStr}");
 
     def write_all(self, asPrefixInclude = None, asPrefixExclude = None):
         """

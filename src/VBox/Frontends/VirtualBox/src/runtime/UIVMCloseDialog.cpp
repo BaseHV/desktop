@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2006-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 Novavirt Inc. and/or its affiliates.
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -148,7 +149,7 @@ void UIVMCloseDialog::sltRetranslateUI()
     /* Translate radio-buttons: */
     m_pRadioButtonDetach->setText(tr("&Continue running in the background"));
     m_pRadioButtonDetach->setWhatsThis(tr("<p>Close the virtual machine windows but keep the virtual machine running.</p>"
-                                          "<p>You can use the VirtualBox Manager to return to running the virtual machine "
+                                          "<p>You can use the BaseHV Desktop Manager to return to running the virtual machine "
                                           "in a window.</p>"));
     m_pRadioButtonSave->setText(tr("&Save the machine state"));
     m_pRadioButtonSave->setWhatsThis(tr("<p>Saves the current execution state of the virtual machine to the physical hard disk "

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="418" viewBox="0 0 620 418">
+<!-- Copyright (C) 2026 Novavirt Inc. and/or its affiliates. -->
+<rect width="620" height="418" fill="white"/><rect width="170" height="418" fill="#0d1117"/><g transform="translate(24 259) scale(3.8125)"><g fill="none" stroke="#31ce97" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M16 3L28 9.5L16 16L4 9.5L16 3Z" fill="#31ce97" fill-opacity=".25"/>
+    <path d="M4 15.5L16 22L28 15.5"/>
+    <path d="M4 21.5L16 28L28 21.5" stroke-opacity=".6"/>
+  </g></g></svg>

@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2006-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 Novavirt Inc. and/or its affiliates.
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -222,7 +223,7 @@ void UINetworkFeaturesEditor::sltRetranslateUI()
             const KNetworkAdapterType enmType = m_pComboAdapterType->itemData(i).value<KNetworkAdapterType>();
             m_pComboAdapterType->setItemText(i, gpConverter->toString(enmType));
         }
-        m_pComboAdapterType->setToolTip(tr("Virtual network adapter type. Depending on this value, VirtualBox "
+        m_pComboAdapterType->setToolTip(tr("Virtual network adapter type. Depending on this value, BaseHV Desktop "
                                            "will provide different network hardware to the virtual machine."));
     }
 

@@ -5,6 +5,7 @@
 
 #
 # Copyright (C) 2006-2026 Oracle and/or its affiliates.
+# Copyright (C) 2026 Novavirt Inc. and/or its affiliates.
 #
 # This file is part of VirtualBox base platform packages, as
 # available from https://www.virtualbox.org.
@@ -34,6 +35,8 @@ include $(KBUILD_PATH)/subheader.kmk
 if "$(SDK_VBoxOpenSslStatic_INCS)" == "$(SDK_VBoxOpenSslStatic_VBOX_DEFAULT_INCS)"
  LIBRARIES += VBox-libssl
 endif
+# MSVC 19.44 warns when comparing the nonnegative low byte with sizeof in t1_lib.c.
+t1_lib.c_CFLAGS.win += -wd4388
 VBox-libssl_TEMPLATE = LibCrypto
 VBox-libssl_DEFS.win = NOCRYPT # Exclude WinCrypt.h
 #VBox-libssl_DEFS = OPENSSL_NO_DEPRECATED This removes TLSv1_1_client_method required for rdesktop-vrdp

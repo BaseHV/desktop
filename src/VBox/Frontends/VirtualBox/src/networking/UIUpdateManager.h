@@ -5,6 +5,7 @@
 
 /*
  * Copyright (C) 2006-2026 Oracle and/or its affiliates.
+ * Copyright (C) 2026 Novavirt Inc. and/or its affiliates.
  *
  * This file is part of VirtualBox base platform packages, as
  * available from https://www.virtualbox.org.
@@ -33,15 +34,15 @@
 
 /* Qt includes: */
 #include <QObject>
+#include <QPointer>
 
 /* GUI includes: */
 #include "UILibraryDefs.h"
 
 /* Forward declarations: */
-class UIExecutionQueue;
+class QMessageBox;
 
-/** Singleton to perform new version checks
-  * and update of various VirtualBox parts. */
+/** Manual GitHub release checks for BaseHV Desktop. */
 class SHARED_LIBRARY_STUFF UIUpdateManager : public QObject
 {
     Q_OBJECT;
@@ -70,26 +71,15 @@ public slots:
     /** Performs forced new version check. */
     void sltForceCheck();
 
-    /** Checks whether update is necessary.
-      * @param  fForcedCall  Brings whether this customer has forced privelegies. */
+    /** Ignore scheduled checks and handle explicit requests only. */
     void sltCheckIfUpdateIsNecessary(bool fForcedCall = false);
-
-private slots:
-
-    /** Handles update finishing. */
-    void sltHandleUpdateFinishing();
 
 private:
 
     /** Holds the singleton instance. */
     static UIUpdateManager *s_pInstance;
-
-    /** Holds the execution queue instance. */
-    UIExecutionQueue *m_pQueue;
-    /** Holds whether Update Manager is running. */
-    bool              m_fIsRunning;
-    /** Holds the refresh period. */
-    quint64           m_uTime;
+    /** One non-modal dialog owns the network operation. */
+    QPointer<QMessageBox> m_pDialog;
 
     /** Holds whether the Extension Pack installation is requested. */
     bool  m_fEPInstallationRequested;
